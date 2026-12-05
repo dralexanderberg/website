@@ -1,9 +1,11 @@
-{%- comment -%} Caption under a conference poster: optional note, designer and photographer. {%- endcomment -%}
+{%- comment -%} Caption under a conference poster: optional note (poster_note_de on German pages), designer and photographer. {%- endcomment -%}
+{%- assign i18n = site.data.i18n[page.lang] | default: site.data.i18n.en -%}
 {%- assign c = include.c -%}
-{%- if c.poster_note %}{{ c.poster_note }} {% endif -%}
+{%- capture pcr_note %}{% include l.html o=c k="poster_note" %}{% endcapture -%}
+{%- if pcr_note != "" %}{{ pcr_note }} {% endif -%}
 {%- if c.poster_by -%}
-  {%- if c.poster_photo and c.poster_photo != c.poster_by %}Poster design: {{ c.poster_by }}; photo: {{ c.poster_photo }}
-  {%- elsif c.poster_photo %}Poster design and photo: {{ c.poster_by }}
-  {%- else %}Poster design: {{ c.poster_by }}{% endif -%}
-{%- elsif c.poster_photo %}Photo: {{ c.poster_photo }}
+  {%- if c.poster_photo and c.poster_photo != c.poster_by %}{{ i18n.poster_design }} {{ c.poster_by }}; {{ i18n.poster_photo }} {{ c.poster_photo }}
+  {%- elsif c.poster_photo %}{{ i18n.poster_design_photo }} {{ c.poster_by }}
+  {%- else %}{{ i18n.poster_design }} {{ c.poster_by }}{% endif -%}
+{%- elsif c.poster_photo %}{{ i18n.photo_only }} {{ c.poster_photo }}
 {%- endif -%}

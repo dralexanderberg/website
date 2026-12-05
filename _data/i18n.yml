@@ -1,0 +1,416 @@
+# INTERFACE TEXTS in both languages: menu, headings, labels and short sentences that belong
+# to the page templates. The English site uses "en", the German pages under /de/ use "de".
+# Longer texts (home page introduction, imprint, privacy notice, introduction to the
+# conference series) are in prose.yml; texts of single entries (a diary entry, a CV entry …)
+# stay in their own data file, with the German version in a field ending in "_de".
+
+en:
+  lang_label: English
+  # the link to the other language in the page header
+  switch_label: Deutsch
+  switch_lang: de
+  switch_title: Diese Seite auf Deutsch
+  skip: Skip to content
+  nav_label: Main
+  toc_label: Sections
+  nav:
+    - { ref: research, label: Research }
+    - { ref: diary, label: Work Diary }
+    - { ref: publications, label: Publications }
+    - { ref: talks, label: Talks }
+    - { ref: conferences, label: Conferences }
+    - { ref: cv, label: CV }
+    - { ref: contact, label: Contact }
+  home_title: Philosopher
+  months_short: [Jan, Feb, Mar, Apr, May, Jun, Jul, Aug, Sep, Oct, Nov, Dec]
+  months_full: [January, February, March, April, May, June, July, August, September, October, November, December]
+
+  footer_contact: Contact
+  footer_imprint: Imprint
+  footer_privacy: Privacy
+  footer_note: No cookies, no tracking.
+  footer_credit: "Handwriting: Ludwig Wittgenstein, Ms 131, p. 154 – The Master and Fellows of Trinity College Cambridge."
+
+  # home page
+  portrait_alt: Portrait photograph of Alexander Berg
+  photo: "Photo:"
+  subtitle: Dr. phil. · Philosopher
+  motto_label: Motto
+  diary_h: Work Diary
+  diary_lead: What I am working on, what is under review or in press, and what has recently appeared.
+  diary_more: Full Work Diary and archive
+  texts_h: Selected Texts
+  texts_more: All selected texts
+
+  # work diary
+  stage_progress: In progress
+  stage_review: Under review / in press
+  stage_published: Recently published
+  updated: Updated
+  diary_page_lead: What I am working on, what is under review or in press, and what has recently appeared. Each entry shows the date of its last change.
+  archive_h: Archive
+  archive_lead_1: Earlier entries from “Recently published”. The complete record is under
+  archive_lead_and: and
+  archive_lead_2: "."
+
+  # research
+  research_h: Research
+  in_preparation: In preparation
+  selected_publications: Selected publications
+  selected_talks: Selected talks
+  habil_toc: Habilitation
+  habil_more: Current state in the Work Diary
+  further_label: Further work
+  all_publications: All publications
+
+  # publications
+  publications_h: Publications
+  toc_texts: Selected texts
+  toc_monographs: Monographs
+  toc_edited: Edited volumes
+  toc_articles: Articles
+  toc_translations: Translations
+  toc_online: Online edition
+  toc_reviews: Reviews and endorsements
+  bib_1: All publications as a
+  bib_link: BibTeX file
+  bib_2: ", for Zotero, Citavi and other reference managers."
+  texts_list_h: Selected texts to read
+  h_monographs: Monographs
+  h_edited: Edited volumes
+  h_articles: Articles
+  h_translations: Translations
+  h_online: Online edition
+  online_for: "for:"
+  online_manuscripts: "Manuscripts:"
+  reviews_h: Reviews and endorsements
+  reviews_lead: What reviewers and colleagues have written about my books, arranged by book.
+  kind_edited: Edited volume
+  kind_monograph: Monograph
+  eds: (eds.)
+  review_1: Review
+  review_n: Reviews
+  on_my_chapter: On my chapter
+  endorsements: Endorsements
+  endorsements_as_on: as on the
+  endorsements_back_cover: from the back cover
+  my_translation: (my translation)
+  online_label: Online
+  cover_of: Cover of
+  # entries
+  in: "in:"
+  link_publisher: Publisher
+  toc_pdf: Table of contents (PDF)
+  discussed_in_reviews: Discussed in reviews
+  free_download: Free download at the publisher
+  status:
+    forthcoming: forthcoming
+    planned: planned
+    submitted: submitted
+  labels:
+    "Preview (PDF)": Preview (PDF)
+  abstract: Abstract
+  keywords: Keywords
+  # selected texts
+  versions:
+    accepted manuscript: accepted manuscript
+    "author’s corrected version": "author’s corrected version"
+    preprint: preprint
+    "publisher's version": "publisher's version"
+  cite_published: "Please cite the published version:"
+  full_reference: full reference
+  full_reference_cap: Full reference
+  published_as: "Published as:"
+  download_pdf: Download PDF
+  published_version: Published version
+
+  # talks
+  talks_h: Talks
+  talks_lead_1: Conferences and workshops I have organized are listed under
+  talks_lead_2: "."
+  video: Video (YouTube)
+
+  # conferences
+  conferences_h: Conferences Organized
+  toc_series: Series “Wittgenstein &amp; Hegel”
+  toc_volumes: Volumes from the series
+  toc_further: Further conferences and workshops
+  toc_series_sub: "The series:"
+  series_h: Conference Series “Wittgenstein &amp; Hegel”, 2017–2024
+  volumes_h: Volumes from the series
+  further_h: Further conferences and workshops
+  poster_of_conference: Poster of the conference
+  poster_of: Poster of
+  f_organizers: Organizers
+  f_keynotes: Keynotes
+  f_led_by: Led by
+  f_partners: Partners
+  f_support: Support
+  f_website: Website
+  f_documents: Documents
+  f_recordings: Recordings
+  recordings_text: talks on YouTube, linked in the list of talks
+  f_volume: Volume
+  talks_n: Talks
+  keynote: keynote
+  speakers: "speakers:"
+  with: with
+  poster_design: "Poster design:"
+  poster_design_photo: "Poster design and photo:"
+  poster_photo: "photo:"
+  photo_only: "Photo:"
+  file_labels: {}
+
+  # contact
+  contact_h: Contact
+  scholar_link: profile and citations
+  imprint_h: Imprint
+  imprint_responsible: "Responsible for the content of this website:"
+  email: "E-mail:"
+  privacy_h: Privacy
+
+  # cv
+  cv_h: Curriculum Vitae
+  cv_as_of: as of
+  cv_print_note: "This page prints as a CV: in the browser, choose Print and then Save as PDF."
+  cv_toc:
+    positions: Positions
+    education: Education
+    stays: Research stays
+    teaching: Teaching
+    grants: Grants
+    service: Academic service
+    memberships: Memberships
+    outreach: Public engagement
+    publications: Publications and talks
+    languages: Languages
+  cv_h_positions: Positions and fellowships
+  cv_h_education: Education
+  cv_h_stays: Research stays
+  cv_h_teaching: Teaching
+  cv_h_grants: Grants and scholarships
+  cv_h_service: Academic service
+  cv_h_memberships: Memberships
+  cv_h_outreach: Public engagement
+  cv_h_publications: Publications and talks
+  cv_h_languages: Languages
+  cv_with: with
+  cv_session_plan: Session plan
+  cv_and_readings: and readings
+  cv_readings: Readings
+  cv_monographs: monographs
+  cv_edited: edited volumes
+  cv_articles: articles and book chapters
+  cv_and: and
+  cv_translations: translations
+  cv_forthcoming: forthcoming
+  cv_complete_list: complete list
+  cv_at: at
+  cv_also_bibtex: ", also as a BibTeX file."
+  cv_talks_since: talks since
+  cv_talks_list: list of talks
+  cv_native: "Native:"
+  cv_fluent: "Fluent:"
+  cv_basic: "Basic:"
+
+de:
+  lang_label: Deutsch
+  switch_label: English
+  switch_lang: en
+  switch_title: This page in English
+  skip: Zum Inhalt springen
+  nav_label: Hauptmenü
+  toc_label: Abschnitte
+  nav:
+    - { ref: research, label: Forschung }
+    - { ref: diary, label: Arbeitstagebuch }
+    - { ref: publications, label: Publikationen }
+    - { ref: talks, label: Vorträge }
+    - { ref: conferences, label: Tagungen }
+    - { ref: cv, label: Lebenslauf }
+    - { ref: contact, label: Kontakt }
+  home_title: Philosoph
+  months_short: [Jan., Feb., März, Apr., Mai, Juni, Juli, Aug., Sept., Okt., Nov., Dez.]
+  months_full: [Januar, Februar, März, April, Mai, Juni, Juli, August, September, Oktober, November, Dezember]
+
+  footer_contact: Kontakt
+  footer_imprint: Impressum
+  footer_privacy: Datenschutz
+  footer_note: Keine Cookies, kein Tracking.
+  footer_credit: "Handschrift: Ludwig Wittgenstein, Ms 131, S. 154 – The Master and Fellows of Trinity College Cambridge."
+
+  portrait_alt: Porträtfoto von Alexander Berg
+  photo: "Foto:"
+  subtitle: Dr. phil. · Philosoph
+  motto_label: Motto
+  diary_h: Arbeitstagebuch
+  diary_lead: Woran ich arbeite, was begutachtet wird oder im Druck ist und was zuletzt erschienen ist.
+  diary_more: Das ganze Arbeitstagebuch mit Archiv
+  texts_h: Ausgewählte Texte
+  texts_more: Alle ausgewählten Texte
+
+  stage_progress: In Arbeit
+  stage_review: In Begutachtung / im Druck
+  stage_published: Zuletzt erschienen
+  updated: Aktualisiert
+  diary_page_lead: Woran ich arbeite, was begutachtet wird oder im Druck ist und was zuletzt erschienen ist. Jeder Eintrag zeigt das Datum seiner letzten Änderung.
+  archive_h: Archiv
+  archive_lead_1: Frühere Einträge aus „Zuletzt erschienen“. Vollständig verzeichnet ist alles unter
+  archive_lead_and: und
+  archive_lead_2: "."
+
+  research_h: Forschung
+  in_preparation: In Vorbereitung
+  selected_publications: Ausgewählte Publikationen
+  selected_talks: Ausgewählte Vorträge
+  habil_toc: Habilitation
+  habil_more: Aktueller Stand im Arbeitstagebuch
+  further_label: Weitere Arbeiten
+  all_publications: Alle Publikationen
+
+  publications_h: Publikationen
+  toc_texts: Ausgewählte Texte
+  toc_monographs: Monographien
+  toc_edited: Herausgeberschaften
+  toc_articles: Aufsätze
+  toc_translations: Übersetzungen
+  toc_online: Online-Edition
+  toc_reviews: Rezensionen und Stimmen
+  bib_1: Alle Publikationen als
+  bib_link: BibTeX-Datei
+  bib_2: ", für Zotero, Citavi und andere Literaturverwaltungen."
+  texts_list_h: Ausgewählte Texte zum Lesen
+  h_monographs: Monographien
+  h_edited: Herausgeberschaften
+  h_articles: Aufsätze
+  h_translations: Übersetzungen
+  h_online: Online-Edition
+  online_for: "für:"
+  online_manuscripts: "Manuskripte:"
+  reviews_h: Rezensionen und Stimmen
+  reviews_lead: Was Rezensentinnen, Rezensenten und Kollegen über meine Bücher geschrieben haben, nach Büchern geordnet.
+  kind_edited: Herausgegebener Band
+  kind_monograph: Monographie
+  eds: (Hg.)
+  review_1: Rezension
+  review_n: Rezensionen
+  on_my_chapter: Zu meinem Kapitel
+  endorsements: Stimmen
+  endorsements_as_on: wie auf der
+  endorsements_back_cover: vom Buchrücken
+  my_translation: (meine Übersetzung)
+  online_label: Online
+  cover_of: Umschlag von
+  in: "in:"
+  link_publisher: Verlag
+  toc_pdf: Inhaltsverzeichnis (PDF)
+  discussed_in_reviews: In Rezensionen besprochen
+  free_download: Kostenlos beim Verlag
+  status:
+    forthcoming: im Erscheinen
+    planned: geplant
+    submitted: eingereicht
+  labels:
+    "Preview (PDF)": Leseprobe (PDF)
+  abstract: Abstract
+  keywords: Schlagwörter
+  versions:
+    accepted manuscript: angenommenes Manuskript
+    "author’s corrected version": vom Autor korrigierte Fassung
+    preprint: Preprint
+    "publisher's version": Verlagsfassung
+  cite_published: "Bitte die veröffentlichte Fassung zitieren:"
+  full_reference: vollständige Angabe
+  full_reference_cap: Vollständige Angabe
+  published_as: "Erschienen als:"
+  download_pdf: PDF herunterladen
+  published_version: Veröffentlichte Fassung
+
+  talks_h: Vorträge
+  talks_lead_1: Tagungen und Workshops, die ich organisiert habe, stehen unter
+  talks_lead_2: "."
+  video: Video (YouTube)
+
+  conferences_h: Organisierte Tagungen
+  toc_series: Reihe „Wittgenstein &amp; Hegel“
+  toc_volumes: Bände aus der Reihe
+  toc_further: Weitere Tagungen und Workshops
+  toc_series_sub: "Die Reihe:"
+  series_h: Tagungsreihe „Wittgenstein &amp; Hegel“, 2017–2024
+  volumes_h: Bände aus der Reihe
+  further_h: Weitere Tagungen und Workshops
+  poster_of_conference: Plakat der Tagung
+  poster_of: Plakat zu
+  f_organizers: Organisation
+  f_keynotes: Hauptvorträge
+  f_led_by: Leitung
+  f_partners: Partner
+  f_support: Förderung
+  f_website: Website
+  f_documents: Dokumente
+  f_recordings: Aufzeichnungen
+  recordings_text: Vorträge auf YouTube, verlinkt in der Liste der Vorträge
+  f_volume: Band
+  talks_n: Vorträge
+  keynote: Keynote
+  speakers: "Vortragende:"
+  with: mit
+  poster_design: "Plakatgestaltung:"
+  poster_design_photo: "Plakatgestaltung und Foto:"
+  poster_photo: "Foto:"
+  photo_only: "Foto:"
+  file_labels:
+    Programme: Programm
+    Programme and abstracts: Programm und Abstracts
+    Poster: Plakat
+    Abstracts: Abstracts
+
+  contact_h: Kontakt
+  scholar_link: Profil und Zitationen
+  imprint_h: Impressum
+  imprint_responsible: "Verantwortlich für den Inhalt dieser Website:"
+  email: "E-Mail:"
+  privacy_h: Datenschutz
+
+  cv_h: Lebenslauf
+  cv_as_of: "Stand:"
+  cv_print_note: "Diese Seite lässt sich als Lebenslauf drucken: im Browser „Drucken“ und dann „Als PDF sichern“ wählen."
+  cv_toc:
+    positions: Stellen
+    education: Ausbildung
+    stays: Forschungsaufenthalte
+    teaching: Lehre
+    grants: Förderungen
+    service: Gremien und Gutachten
+    memberships: Mitgliedschaften
+    outreach: Öffentlichkeit
+    publications: Publikationen und Vorträge
+    languages: Sprachen
+  cv_h_positions: Stellen und Stipendien
+  cv_h_education: Ausbildung
+  cv_h_stays: Forschungsaufenthalte
+  cv_h_teaching: Lehre
+  cv_h_grants: Förderungen und Stipendien
+  cv_h_service: Gremien, Organisation und Gutachten
+  cv_h_memberships: Mitgliedschaften
+  cv_h_outreach: Wissenschaft und Öffentlichkeit
+  cv_h_publications: Publikationen und Vorträge
+  cv_h_languages: Sprachen
+  cv_with: mit
+  cv_session_plan: Sitzungsplan
+  cv_and_readings: und Literatur
+  cv_readings: Literatur
+  cv_monographs: Monographien
+  cv_edited: herausgegebene Bände
+  cv_articles: Aufsätze und Buchkapitel
+  cv_and: und
+  cv_translations: Übersetzungen
+  cv_forthcoming: im Erscheinen
+  cv_complete_list: vollständige Liste
+  cv_at: unter
+  cv_also_bibtex: ", auch als BibTeX-Datei."
+  cv_talks_since: Vorträge seit
+  cv_talks_list: Liste der Vorträge
+  cv_native: "Muttersprache:"
+  cv_fluent: "Fließend:"
+  cv_basic: "Grundkenntnisse:"

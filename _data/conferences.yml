@@ -30,6 +30,12 @@
 #   poster_photo: Name                   # optional: photographer, likewise only if someone else
 #   poster_note: Text                    # optional: a sentence before the credit
 # The same fields also work for an entry under "further".
+#
+# German pages (/de/tagungen/): fields ending in "_de" replace the English ones where they
+# exist (title_de, city_de, place_de, support_de, with_de, poster_note_de). Dates and the day
+# headings of the talk lists are translated by themselves ("9–11 Sept. 2024" becomes
+# "9.–11. Sept. 2024"), as are places in brackets after names ("(Zurich)" becomes "(Zürich)").
+# Titles of conferences and talks stay in their original language.
 
 in_preparation:
 
@@ -38,6 +44,7 @@ in_preparation:
 - id: literary-form-conference
   field: literary-form
   title: A conference on the literary form of philosophy
+  title_de: Eine Tagung zur literarischen Form der Philosophie
 
 series:
 
@@ -48,11 +55,13 @@ series:
   start: 2024-09-09
   end: 2024-09-11
   place: University of Zagreb, Faculty of Humanities and Social Sciences
+  place_de: Universität Zagreb, Philosophische Fakultät
   locality: Zagreb
   country: HR
   organizers: Alexander Berg (Konstanz), Karlo Gardavski (Zagreb), Denys Kaidalov (Charles University Prague), Bruna Picas (Barcelona)
   keynotes: Hans-Johann Glock (Zurich), Elena Ficara (Paderborn)
   support: Croatian Philosophical Society; Department of Philosophy, University of Zagreb; Faculty of Philosophy, University of Sarajevo
+  support_de: Kroatische Philosophische Gesellschaft; Institut für Philosophie der Universität Zagreb; Philosophische Fakultät der Universität Sarajevo
   files:
     - label: Programme and abstracts
       file: /files/conferences/programme.abstracts_wh_zagreb_2024.pdf
@@ -132,16 +141,19 @@ series:
 
 - id: vienna-2023
   city: Vienna
+  city_de: Wien
   title: Wittgenstein and Hegel on the Foundations of Logic
   dates: 11–13 Sept. 2023
   start: 2023-09-11
   end: 2023-09-13
   place: University of Vienna
+  place_de: Universität Wien
   locality: Vienna
   country: AT
   organizers: Alexander Berg (Zurich), Denys Kaidalov (Prague), Daniel Kuran (Vienna), Bruna Picas (Barcelona)
   partners: Vojtěch Kolman (Prague), Michał Dobrzański (Warsaw), Kurt Appel (Vienna)
   support: CENTRAL Workshops (CENTRAL network)
+  support_de: CENTRAL Workshops (CENTRAL-Netzwerk)
   files:
     - label: Programme
       file: /files/conferences/2023_08_program_for_vienna_8.pdf
@@ -229,11 +241,13 @@ series:
   start: 2022-09-21
   end: 2022-09-23
   place: University of Barcelona, Faculty of Philosophy
+  place_de: Universität Barcelona, Philosophische Fakultät
   locality: Barcelona
   country: ES
   organizers: Alexander Berg (Zurich), Denys Kaidalov (Prague), Jakub Mácha (Brno), Bruna Picas, Ricard Sapena, Adrià Montalbán Figueroa (Barcelona), Thomas Spiegel (Potsdam)
   keynotes: Román Cuartango (Barcelona), Hans-Johann Glock (Zurich), Luca Illetterati (Padua), Edgar Maraguat (Valencia), Sebastian Rödl (Leipzig)
   support: Spanish research council (project PGC2018-093363-B-I00); Hegel en perspectiva (Valencia); Forschungskolleg Analytic German Idealism (Leipzig); German Philosophy Lab (Warsaw)
+  support_de: Spanische Forschungsförderung (Projekt PGC2018-093363-B-I00); Hegel en perspectiva (Valencia); Forschungskolleg Analytic German Idealism (Leipzig); German Philosophy Lab (Warschau)
   files:
     - label: Programme and abstracts
       file: /files/conferences/2022_09_abstracts_wittgenstein_and_classical_german_philosophy.pdf
@@ -299,11 +313,13 @@ series:
 
 - id: warsaw-2021
   city: Warsaw
+  city_de: Warschau
   title: Wittgenstein and Classical German Philosophy
   dates: 1–3 Sept. 2021
   start: 2021-09-01
   end: 2021-09-03
   place: University of Warsaw
+  place_de: Universität Warschau
   locality: Warsaw
   country: PL
   organizers: Alexander Berg (Zurich), Denys Kaidalov (Warsaw)
@@ -365,16 +381,19 @@ series:
 
 - id: prague-2019
   city: Prague
+  city_de: Prag
   title: "Hegel and Wittgenstein: Negativity and Language"
   dates: 11–13 June 2019
   start: 2019-06-11
   end: 2019-06-13
   place: Charles University Prague (Campus Hybernská)
+  place_de: Karls-Universität Prag (Campus Hybernská)
   locality: Prague
   country: CZ
   organizers: Alexander Berg, Vojtěch Kolman
   led_by: Kenneth R. Westphal (Istanbul), Pirmin Stekeler-Weithofer (Leipzig)
   support: European Regional Development Fund, project “Creativity and Adaptability as Conditions of the Success of Europe in an Interrelated World” (CZ.02.1.01/0.0/0.0/16_019/0000734)
+  support_de: Europäischer Fonds für regionale Entwicklung, Projekt „Creativity and Adaptability as Conditions of the Success of Europe in an Interrelated World“ (CZ.02.1.01/0.0/0.0/16_019/0000734)
   files:
     - label: Programme
       file: /files/conferences/programme_wh_prague_2019.pdf
@@ -438,6 +457,7 @@ series:
   organizers: Alexander Berg (Dresden & Prague), Jakub Mácha (Brno), Louisa Frintert/Herzfeld (Dresden), Marco Kleber (Dresden), Alexander Romahn (Leipzig)
   keynotes: Thomas Rentsch (Dresden), Pirmin Stekeler-Weithofer (Leipzig), Hans-Johann Glock (Zurich)
   support: Graduate Academy of TU Dresden (Excellence Initiative)
+  support_de: Graduiertenakademie der TU Dresden (Exzellenzinitiative)
   url: https://wittgensteinhegel2017.weebly.com/
   files:
     - label: Programme
@@ -543,6 +563,7 @@ further:
 - title: Reading Philosophy – On the Literary Forms of Philosophy
   dates: 12 April 2024
   place: University of Zurich
+  place_de: Universität Zürich
   with: Frauke Berndt
   url: https://www.ds.uzh.ch/apps/_files/uploads/agenda/1483.pdf
   files:
@@ -570,16 +591,20 @@ further:
   dates: 18 Nov. 2016
   place: Kathedralforum Dresden
   with: Arbeitsgemeinschaft Religionsphilosophie Dresden e. V.
+  with_de: der Arbeitsgemeinschaft Religionsphilosophie Dresden e. V.
   speakers: Harald Seubert and Pirmin Stekeler-Weithofer
   files:
     - label: Poster
       file: /files/conferences/poster_klassiker_kontrovers_hegel_2016.pdf
   poster: /images/posters/dresden-2016.jpg
   poster_note: Poster for the original date in January 2016; the event was postponed because of illness.
+  poster_note_de: Plakat für den ursprünglichen Termin im Januar 2016; die Veranstaltung wurde wegen Krankheit verschoben.
   poster_photo: Conny Sandland (Flickr)
 
 - title: The Night of Philosophy in Prague – Images, Sciences and Politics
   dates: 16–17 June 2016
   place: Charles University Prague
+  place_de: Karls-Universität Prag
   with: Ondřej Švec, Benjamin Kaiser and the Institut français de Prague
+  with_de: Ondřej Švec, Benjamin Kaiser und dem Institut français de Prague
   url: https://philonight.hypotheses.org/

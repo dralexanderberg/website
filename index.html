@@ -1,64 +1,11 @@
 ---
 layout: default
 title: Home
+ref: home
+lang: en
 description: >-
   Alexander Berg, philosopher: Wittgenstein and Hegel, and the literary form of
   philosophy. Work diary, publications, talks and conferences.
 structured_data: person-jsonld.html
 ---
-<section class="intro" aria-labelledby="name">
-  <figure class="portrait">
-    <picture>
-    {%- if site.portrait_crops %}
-    <img src="{{ '/images/portrait-600.jpg' | relative_url }}"
-         srcset="{{ '/images/portrait-400.jpg' | relative_url }} 400w, {{ '/images/portrait-600.jpg' | relative_url }} 600w, {{ '/images/portrait-800.jpg' | relative_url }} 800w"
-         sizes="(min-width: 48rem) 15rem, 11rem"
-         width="800" height="1000"
-    {%- else %}
-    <img src="{{ '/images/portrait.jpg' | relative_url }}"
-    {%- endif %}
-         alt="Portrait photograph of Alexander Berg">
-    </picture>
-    {%- if site.portrait_credit and site.portrait_credit != "" %}
-    <figcaption>Photo: {{ site.portrait_credit }}</figcaption>
-    {%- endif %}
-  </figure>
-  <div class="intro-text">
-    <h1 id="name">Alexander Berg</h1>
-    <p class="subtitle">Dr. phil. · Philosopher</p>
-    <p>I am a philosopher working in <a href="{{ '/research/' | relative_url }}">two fields</a>. The first, Wittgenstein and Hegel, belongs to philosophy proper: I have written a monograph on it, edited two volumes and a journal special issue, and from 2017 to 2024 initiated and organized, together with colleagues, an international conference series. The second, which I have pursued in Zurich since 2020, is the literary form of philosophy: from the methods of literary studies I develop a method for reading philosophical texts.</p>
-    <p>Until recently, I was a Feodor Lynen Research Fellow of the Alexander von Humboldt Foundation at the Universities of Zurich and Konstanz. I am completing my habilitation thesis. It brings both fields together by testing this method on the main works of Hegel and Wittgenstein, the <i>Phenomenology of Spirit</i> and the <i>Philosophical Investigations</i>.</p>
-    <p class="intro-links"><a href="{{ '/conferences/' | relative_url }}">Conferences</a> · <a href="{{ '/publications/' | relative_url }}">Publications</a> · <a href="{{ '/talks/' | relative_url }}">Talks</a></p>
-  </div>
-</section>
-
-{%- if site.data.motto and site.data.motto.size > 0 %}
-<section class="motto" aria-label="Motto">
-  {%- for m in site.data.motto %}
-  <figure>
-    <blockquote lang="de"><p>„{{ m.text }}“</p></blockquote>
-    {%- if m.translation %}<p class="motto-translation">{{ m.translation }}</p>{% endif %}
-    <figcaption>{{ m.author }}{% if m.source %}, <cite lang="de">{{ m.source }}</cite>{% endif %}</figcaption>
-  </figure>
-  {%- endfor %}
-</section>
-{%- endif %}
-
-<section class="home-diary" aria-labelledby="work-diary">
-  <h2 id="work-diary">Work Diary</h2>
-  <p class="lead">What I am working on, what is under review or in press, and what has recently appeared.</p>
-  {% include diary.html %}
-  <p class="more"><a href="{{ '/diary/' | relative_url }}">Full Work Diary and archive</a></p>
-</section>
-
-{%- if site.data.selected_texts and site.data.selected_texts.size > 0 %}
-<section class="home-texts" aria-labelledby="selected-texts">
-  <h2 id="selected-texts">Selected Texts</h2>
-  <ul class="texts">
-  {%- for t in site.data.selected_texts limit: 3 %}{% include text-entry.html text=t %}{% endfor %}
-  </ul>
-  {%- if site.data.selected_texts.size > 3 %}
-  <p class="more"><a href="{{ '/publications/#texts' | relative_url }}">All selected texts</a></p>
-  {%- endif %}
-</section>
-{%- endif %}
+{% include pages/home.html %}

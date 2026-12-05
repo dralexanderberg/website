@@ -2,17 +2,25 @@
 # Texts may use *italics* (one asterisk on each side). Separate paragraphs with an empty line.
 # "publications" and "talks" list ids from publications.yml and talks.yml, in the order shown.
 # A conference in preparation appears in its field by itself (conferences.yml, in_preparation, field:).
+# German texts for the pages under /de/ are in the fields ending in "_de" (intro_de, title_de,
+# text_de, label_de …); where one is missing, the German page shows the English text.
 
 intro: Two fields of research, and the habilitation in which they meet.
+intro_de: Zwei Forschungsfelder und die Habilitation, in der sie sich treffen.
 
 fields:
 
 - id: wittgenstein-and-hegel
   title: Wittgenstein and Hegel
+  title_de: Wittgenstein und Hegel
   text: |-
     In 1948, on a walk in Dublin, Wittgenstein told Maurice O’C. Drury: “Hegel seems to me to be always wanting to say that things which look different are really the same. Whereas my interest is in showing that things which look the same are really different.” This difference is the starting point of my research: How did Wittgenstein come to know Hegel’s philosophy, and what does his remark reveal? Where do Hegelian motifs appear in Wittgenstein, and Wittgensteinian motifs in Hegel? What role did Neo-Hegelianism and British Idealism play in the emergence of analytic philosophy? My chapter [“Identity in Difference – Wittgenstein’s Hegel”](/texts/berg-2019-identity-in-difference.pdf) (2019) traces the first two questions back to Bertrand Russell and C. D. Broad, from whom Wittgenstein learnt about Hegel.
 
     From 2017 to 2024 I initiated and organized, together with colleagues, six international conferences on these questions; three volumes have come out of them. This research continues – next with an Element on Wittgenstein and Hegel for Cambridge University Press.
+  text_de: |-
+    1948 sagte Wittgenstein auf einem Spaziergang in Dublin zu Maurice O’C. Drury: „Hegel seems to me to be always wanting to say that things which look different are really the same. Whereas my interest is in showing that things which look the same are really different.“ Diese Differenz ist der Ausgangspunkt meiner Forschung: Wie hat Wittgenstein Hegels Philosophie kennengelernt, und was verrät seine Bemerkung? Wo finden sich hegelsche Motive bei Wittgenstein und wittgensteinsche bei Hegel? Welche Rolle spielten Neuhegelianismus und Britischer Idealismus bei der Entstehung der analytischen Philosophie? Mein Beitrag [„Identity in Difference – Wittgenstein’s Hegel“](/texts/berg-2019-identity-in-difference.pdf) (2019) geht den ersten beiden Fragen bis zu Bertrand Russell und C. D. Broad nach, von denen Wittgenstein über Hegel erfuhr.
+
+    Von 2017 bis 2024 habe ich gemeinsam mit Kolleginnen und Kollegen sechs internationale Tagungen zu diesen Fragen initiiert und organisiert; drei Bände sind daraus hervorgegangen. Diese Forschung geht weiter – als Nächstes mit einem Element zu Wittgenstein und Hegel bei Cambridge University Press.
   publications:
     - wittgenstein-and-hegel-elements
     - wittgensteins-hegel
@@ -25,12 +33,16 @@ fields:
     - begriffe-des-psychischen
   links:
     - label: Conference series “Wittgenstein & Hegel”, 2017–2024
+      label_de: Tagungsreihe „Wittgenstein & Hegel“, 2017–2024
       url: /conferences/#series
 
 - id: literary-form
   title: The Literary Form of Philosophy
+  title_de: Die literarische Form der Philosophie
   text: |-
     In 2020, at the University of Zurich, I began working on the literary form of philosophy. Here I turn to literary studies and develop its methods for the reading of philosophical texts: questions of a literary history of philosophy – constellation, intertextuality, literarity – and the literary form of individual works such as Hegel’s *Phenomenology of Spirit* and Wittgenstein’s *Philosophical Investigations*.
+  text_de: |-
+    2020 habe ich an der Universität Zürich begonnen, über die literarische Form der Philosophie zu arbeiten. Hier wende ich mich der Literaturwissenschaft zu und entwickle ihre Methoden für die Lektüre philosophischer Texte: Fragen einer Literaturgeschichte der Philosophie – Konstellation, Intertextualität, Literarizität – und die literarische Form einzelner Werke wie Hegels *Phänomenologie des Geistes* und Wittgensteins *Philosophische Untersuchungen*.
   publications:
     - literarische-form-phaenomenologie
     - goethe-influence-phenomenology
@@ -43,15 +55,23 @@ fields:
     - art-of-philosophy
   links:
     - label: Workshop “Reading Philosophy – On the Literary Forms of Philosophy”, Zurich 2024
+      label_de: Workshop „Reading Philosophy – On the Literary Forms of Philosophy“, Zürich 2024
       url: /conferences/#further
 
 habilitation:
   heading: Where both fields meet
+  heading_de: Wo sich beide Felder treffen
   title: Zur Bedeutung der literarischen Form der Philosophie. Hegels Phänomenologie des Geistes, Wittgensteins Philosophische Untersuchungen und das System der Literatur
   note: Habilitation project
+  note_de: Habilitationsprojekt
   text: |-
     My habilitation thesis brings both fields together, but with a question of its own. My dissertation, published as *Wittgensteins Hegel* (2021), examined the relation between Hegel’s and Wittgenstein’s thought; the habilitation asks what literary form means for philosophy. It systematizes and integrates the different methods of literary-philosophical research to make them more productive for philosophical inquiry and problem-solving. It is grounded in the idea of a “system of literature” as a methodological foundation for understanding philosophical writings, and tests the method on the main works of Hegel and Wittgenstein: the *Phenomenology of Spirit* and the *Philosophical Investigations*.
+  text_de: |-
+    Meine Habilitationsschrift führt beide Felder zusammen, aber mit einer eigenen Frage. Meine Dissertation, erschienen als *Wittgensteins Hegel* (2021), untersuchte das Verhältnis zwischen Hegels und Wittgensteins Denken; die Habilitation fragt nach der Bedeutung der literarischen Form für die Philosophie. Sie systematisiert und integriert die verschiedenen Methoden literarisch-philosophischer Forschung, um sie für philosophische Untersuchungen und Problemlösungen fruchtbarer zu machen. Sie gründet auf der Idee eines „Systems der Literatur“ als methodischer Grundlage für das Verständnis philosophischer Schriften und erprobt die Methode an den Hauptwerken Hegels und Wittgensteins: der *Phänomenologie des Geistes* und den *Philosophischen Untersuchungen*.
 
 further: >-
   Further work concerns Wittgenstein and photography and the question of transcendence
   in Hegel, Heidegger and Charles Taylor.
+further_de: >-
+  Weitere Arbeiten gelten Wittgenstein und der Fotografie sowie der Frage der Transzendenz
+  bei Hegel, Heidegger und Charles Taylor.

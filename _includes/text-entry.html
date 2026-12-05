@@ -1,15 +1,18 @@
-{%- comment -%} One entry from selected_texts.yml. include.in_list = true: on the Publications page, where the full reference stands in the list below {%- endcomment -%}
+{%- comment -%} One entry from selected_texts.yml (German note in note_de). include.in_list = true: on the Publications page, where the full reference stands in the list below {%- endcomment -%}
+{%- assign i18n = site.data.i18n[page.lang] | default: site.data.i18n.en -%}
 {%- assign t = include.text -%}
 {%- assign p = site.data.publications | where: "id", t.pub | first -%}
+{%- assign t_version = i18n.versions[t.version] | default: t.version -%}
+{%- capture t_note %}{% include l.html o=t k="note" %}{% endcapture -%}
 <li class="text-entry" id="{% if include.in_list %}text-{% endif %}{{ t.pub }}">
   <span class="entry-title">{% if p %}{{ p.title }}{% else %}{{ t.title }}{% endif %}</span>
-  {% if t.note %}<span class="entry-note">{{ t.note }}</span>{% endif %}
-  <span class="text-version">{{ t.version | capitalize }}</span>
-  {% if include.in_list and p %}<span class="text-cite">{% if t.file %}Please cite the published version: <a href="#{{ p.id }}">full reference</a>.{% else %}<a href="#{{ p.id }}">Full reference</a>{% endif %}</span>
-  {% elsif t.cite %}<span class="text-cite">{% if t.file %}Please cite the published version: {% else %}Published as: {% endif %}{{ t.cite }}</span>{% endif %}
+  {% if t_note != "" %}<span class="entry-note">{{ t_note }}</span>{% endif %}
+  <span class="text-version">{% include ucfirst.html s=t_version %}</span>
+  {% if include.in_list and p %}<span class="text-cite">{% if t.file %}{{ i18n.cite_published }} <a href="#{{ p.id }}">{{ i18n.full_reference }}</a>.{% else %}<a href="#{{ p.id }}">{{ i18n.full_reference_cap }}</a>{% endif %}</span>
+  {% elsif t.cite %}<span class="text-cite">{% if t.file %}{{ i18n.cite_published }} {% else %}{{ i18n.published_as }} {% endif %}{% include lbib.html s=t.cite %}</span>{% endif %}
   <span class="text-links">
-    {%- if t.file %}<a href="{{ t.file | relative_url }}">Download PDF</a>{% endif %}
-    {%- if t.open_access %}{% if t.file %} · {% endif %}<a href="{{ t.open_access }}">Free download at the publisher</a>{% endif %}
-    {%- if p.url and t.open_access == nil %}{% if t.file %} · {% endif %}<a href="{{ p.url }}">Published version</a>{% endif -%}
+    {%- if t.file %}<a href="{{ t.file | relative_url }}">{{ i18n.download_pdf }}</a>{% endif %}
+    {%- if t.open_access %}{% if t.file %} · {% endif %}<a href="{{ t.open_access }}">{{ i18n.free_download }}</a>{% endif %}
+    {%- if p.url and t.open_access == nil %}{% if t.file %} · {% endif %}<a href="{{ p.url }}">{{ i18n.published_version }}</a>{% endif -%}
   </span>
 </li>

@@ -1,12 +1,13 @@
-{%- comment -%} Collapsible list of talks of a conference or workshop (talks: from conferences.yml). {%- endcomment -%}
+{%- comment -%} Collapsible list of talks of a conference or workshop (talks: from conferences.yml). Speakers and titles stay as given; day headings appear in the language of the page. {%- endcomment -%}
+{%- assign i18n = site.data.i18n[page.lang] | default: site.data.i18n.en -%}
 {%- assign list = include.talks | where_exp: "t", "t.speaker" -%}
 {%- if list.size > 0 %}
   <details class="talks">
-    <summary>Talks ({{ list.size }})</summary>
+    <summary>{{ i18n.talks_n }} ({{ list.size }})</summary>
     <ul>
     {%- for t in include.talks %}
-      {%- if t.day %}<li class="talk-day">{{ t.day }}</li>
-      {%- else %}<li><span class="talk-speaker">{{ t.speaker }}</span>: {{ t.title }}{% if t.keynote %} <span class="talk-tag">keynote</span>{% endif %}{% if t.video %} – <a href="{{ t.video }}">Video (YouTube)</a>{% endif %}</li>{% endif %}
+      {%- if t.day %}<li class="talk-day">{% include ldate.html d=t.day %}</li>
+      {%- else %}<li><span class="talk-speaker">{{ t.speaker }}</span>: {{ t.title }}{% if t.keynote %} <span class="talk-tag">{{ i18n.keynote }}</span>{% endif %}{% if t.video %} – <a href="{{ t.video }}">{{ i18n.video }}</a>{% endif %}</li>{% endif %}
     {%- endfor %}
     </ul>
   </details>

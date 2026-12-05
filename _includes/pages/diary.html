@@ -1,0 +1,19 @@
+{%- comment -%} Body of the Work Diary page, for both languages (diary/ and de/arbeitstagebuch/). {%- endcomment -%}
+{%- assign i18n = site.data.i18n[page.lang] | default: site.data.i18n.en -%}
+<h1>{{ i18n.diary_h }}</h1>
+<p class="lead">{{ i18n.diary_page_lead }}</p>
+
+{% include diary.html more=true %}
+
+{%- assign published = site.data.diary | where: "stage", "published" | sort: "date" | reverse %}
+{%- if published.size > site.diary_recent_count %}
+{%- assign nav_pubs = i18n.nav | where: "ref", "publications" | first %}
+{%- assign nav_talks = i18n.nav | where: "ref", "talks" | first %}
+<section class="archive" aria-labelledby="archive">
+  <h2 id="archive">{{ i18n.archive_h }}</h2>
+  <p class="lead">{{ i18n.archive_lead_1 }} <a href="{% include lurl.html u='/publications/' %}">{{ nav_pubs.label }}</a> {{ i18n.archive_lead_and }} <a href="{% include lurl.html u='/talks/' %}">{{ nav_talks.label }}</a>{{ i18n.archive_lead_2 }}</p>
+  <ul class="archive-list">
+  {%- for e in published offset: site.diary_recent_count %}{% include diary-entry.html entry=e more=true %}{% endfor %}
+  </ul>
+</section>
+{%- endif %}

@@ -1,0 +1,61 @@
+{%- comment -%} Body of the home page, for both languages (index.html and de/index.html). {%- endcomment -%}
+{%- assign i18n = site.data.i18n[page.lang] | default: site.data.i18n.en -%}
+{%- assign pg_lang = page.lang | default: "en" -%}
+<section class="intro" aria-labelledby="name">
+  <figure class="portrait">
+    <picture>
+    {%- if site.portrait_crops %}
+    <img src="{{ '/images/portrait-600.jpg' | relative_url }}"
+         srcset="{{ '/images/portrait-400.jpg' | relative_url }} 400w, {{ '/images/portrait-600.jpg' | relative_url }} 600w, {{ '/images/portrait-800.jpg' | relative_url }} 800w"
+         sizes="(min-width: 48rem) 15rem, 11rem"
+         width="800" height="1000"
+    {%- else %}
+    <img src="{{ '/images/portrait.jpg' | relative_url }}"
+    {%- endif %}
+         alt="{{ i18n.portrait_alt }}">
+    </picture>
+    {%- if site.portrait_credit and site.portrait_credit != "" %}
+    <figcaption>{{ i18n.photo }} {{ site.portrait_credit }}</figcaption>
+    {%- endif %}
+  </figure>
+  <div class="intro-text">
+    <h1 id="name">Alexander Berg</h1>
+    <p class="subtitle">{{ i18n.subtitle }}</p>
+    {{ site.data.prose.home_intro[pg_lang] | markdownify }}
+    {%- assign nav_conf = i18n.nav | where: "ref", "conferences" | first %}
+    {%- assign nav_pubs = i18n.nav | where: "ref", "publications" | first %}
+    {%- assign nav_talks = i18n.nav | where: "ref", "talks" | first %}
+    <p class="intro-links"><a href="{% include lurl.html u='/conferences/' %}">{{ nav_conf.label }}</a> · <a href="{% include lurl.html u='/publications/' %}">{{ nav_pubs.label }}</a> · <a href="{% include lurl.html u='/talks/' %}">{{ nav_talks.label }}</a></p>
+  </div>
+</section>
+
+{%- if site.data.motto and site.data.motto.size > 0 %}
+<section class="motto" aria-label="{{ i18n.motto_label }}">
+  {%- for m in site.data.motto %}
+  <figure>
+    <blockquote lang="de"><p>„{{ m.text }}“</p></blockquote>
+    {%- if m.translation and pg_lang != "de" %}<p class="motto-translation">{{ m.translation }}</p>{% endif %}
+    <figcaption>{{ m.author }}{% if m.source %}, <cite lang="de">{{ m.source }}</cite>{% endif %}</figcaption>
+  </figure>
+  {%- endfor %}
+</section>
+{%- endif %}
+
+<section class="home-diary" aria-labelledby="work-diary">
+  <h2 id="work-diary">{{ i18n.diary_h }}</h2>
+  <p class="lead">{{ i18n.diary_lead }}</p>
+  {% include diary.html %}
+  <p class="more"><a href="{% include lurl.html u='/diary/' %}">{{ i18n.diary_more }}</a></p>
+</section>
+
+{%- if site.data.selected_texts and site.data.selected_texts.size > 0 %}
+<section class="home-texts" aria-labelledby="selected-texts">
+  <h2 id="selected-texts">{{ i18n.texts_h }}</h2>
+  <ul class="texts">
+  {%- for st in site.data.selected_texts limit: 3 %}{% include text-entry.html text=st %}{% endfor %}
+  </ul>
+  {%- if site.data.selected_texts.size > 3 %}
+  <p class="more"><a href="{% include lurl.html u='/publications/#texts' %}">{{ i18n.texts_more }}</a></p>
+  {%- endif %}
+</section>
+{%- endif %}

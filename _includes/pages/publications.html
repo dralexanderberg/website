@@ -1,0 +1,92 @@
+{%- comment -%} Body of the Publications page, for both languages (publications/ and de/publikationen/). Titles and bibliographic data stay in the original language. {%- endcomment -%}
+{%- assign i18n = site.data.i18n[page.lang] | default: site.data.i18n.en -%}
+<h1>{{ i18n.publications_h }}</h1>
+{%- assign texts = site.data.selected_texts %}
+<nav class="toc" aria-label="{{ i18n.toc_label }}">
+  {%- if texts and texts.size > 0 %}<a href="#texts">{{ i18n.toc_texts }}</a> {% endif %}<a href="#monographs">{{ i18n.toc_monographs }}</a> <a href="#edited">{{ i18n.toc_edited }}</a> <a href="#articles">{{ i18n.toc_articles }}</a> <a href="#translations">{{ i18n.toc_translations }}</a> <a href="#online">{{ i18n.toc_online }}</a> <a href="#reviews">{{ i18n.toc_reviews }}</a>
+</nav>
+<p class="bib-download">{{ i18n.bib_1 }} <a href="{{ '/berg-publications.bib' | relative_url }}" download>{{ i18n.bib_link }}</a>{{ i18n.bib_2 }}</p>
+
+{%- if texts and texts.size > 0 %}
+<section class="texts-field" aria-labelledby="texts">
+  <h2 id="texts">{{ i18n.texts_list_h }}</h2>
+  <ul class="texts">
+  {%- for st in texts %}{% include text-entry.html text=st in_list=true %}{% endfor %}
+  </ul>
+</section>
+{%- endif %}
+
+{%- assign groups = "monograph|monographs|h_monographs,edited|edited|h_edited,article|articles|h_articles,translation|translations|h_translations" | split: "," %}
+{%- for group in groups %}
+{%- assign g = group | split: "|" %}
+{%- assign items = site.data.publications | where: "type", g[0] %}
+<section aria-labelledby="{{ g[1] }}">
+  {%- assign g_heading = g[2] %}
+  <h2 id="{{ g[1] }}">{{ i18n[g_heading] }}</h2>
+  <ul class="biblio">
+  {%- for p in items %}
+    <li id="{{ p.id }}">{% include pub-cover.html pub=p %}{% include pub-cite.html pub=p %}</li>
+  {%- endfor %}
+  </ul>
+</section>
+{%- endfor %}
+
+{%- assign online = site.data.publications | where: "type", "online" %}
+<section aria-labelledby="online">
+  <h2 id="online">{{ i18n.h_online }}</h2>
+  {%- for p in online %}
+  <p>{% include l.html o=p k="title" %}, {{ i18n.online_for }} {{ p.in }}, {% include l.html o=p k="publisher" %}, {{ p.date }}. {{ i18n.online_manuscripts }}</p>
+  <ul class="biblio">
+    {%- for m in p.manuscripts %}<li>{{ m }}</li>{% endfor %}
+  </ul>
+  {%- endfor %}
+</section>
+
+<section aria-labelledby="reviews">
+  <h2 id="reviews">{{ i18n.reviews_h }}</h2>
+  <p class="lead">{{ i18n.reviews_lead }}</p>
+  {%- for p in site.data.publications %}{% if p.reviews or p.endorsements %}
+  {%- comment %} passages in reviews of the volume about my own chapter in it {% endcomment %}
+  {%- assign chapters = site.data.publications | where: "in", p.title | where_exp: "c", "c.discussed" %}
+  {%- capture cover_credit %}{% include l.html o=p k="cover_credit" %}{% endcapture %}
+  <article class="review-book" id="reviews-{{ p.id }}" aria-labelledby="reviews-{{ p.id }}-h">
+    <header class="review-book-head">
+      {%- if p.cover %}
+      <a href="#{{ p.id }}" tabindex="-1" aria-hidden="true"><img src="{{ p.cover | relative_url }}" width="440" height="{{ p.cover_height | default: 660 }}" loading="lazy" alt=""></a>
+      {%- endif %}
+      <div>
+        <p class="review-book-kind">{% if p.type == "edited" %}{{ i18n.kind_edited }}{% else %}{{ i18n.kind_monograph }}{% endif %}</p>
+        <h3 id="reviews-{{ p.id }}-h"><a href="#{{ p.id }}"><cite>{{ p.title }}</cite></a></h3>
+        <p class="review-book-pub">{% if p.editors %}{{ p.editors }} {{ i18n.eds }}, {% endif %}{{ p.publisher }} {% include ldate.html d=p.date %}</p>
+        {%- if p.cover and cover_credit != "" %}
+        <p class="review-book-credit">{{ cover_credit }}</p>
+        {%- endif %}
+      </div>
+    </header>
+    {%- if p.reviews %}
+    <h4 class="reviews-sub">{% if p.reviews.size == 1 %}{{ i18n.review_1 }}{% else %}{{ i18n.review_n }}{% endif %}</h4>
+    <ul class="reviews">
+      {%- for r in p.reviews %}
+      <li>{% include review-item.html r=r %}</li>
+      {%- endfor %}
+    </ul>
+    {%- endif %}
+    {%- for c in chapters %}
+    <h4 class="reviews-sub" id="reviews-{{ c.id }}">{{ i18n.on_my_chapter }} <span class="reviews-sub-note">{% if page.lang == "de" %}„{{ c.title }}“{% else %}“{{ c.title }}”{% endif %}</span></h4>
+    <ul class="reviews">
+      {%- for r in c.discussed %}
+      <li>{% include review-item.html r=r %}</li>
+      {%- endfor %}
+    </ul>
+    {%- endfor %}
+    {%- if p.endorsements %}
+    <h4 class="reviews-sub">{{ i18n.endorsements }} <span class="reviews-sub-note">{% if p.endorsements_source %}{{ i18n.endorsements_as_on }} <a href="{{ p.endorsements_source.url }}">{% include l.html o=p.endorsements_source k="label" %}</a>{% else %}{{ i18n.endorsements_back_cover }}{% endif %}</span></h4>
+    <ul class="reviews">
+      {%- for r in p.endorsements %}
+      <li>{% include review-item.html r=r %}</li>
+      {%- endfor %}
+    </ul>
+    {%- endif %}
+  </article>
+  {%- endif %}{% endfor %}
+</section>

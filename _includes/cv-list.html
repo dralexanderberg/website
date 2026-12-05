@@ -1,33 +1,45 @@
-{%- comment -%} A dated list of CV entries from cv.yml (fields years, title, place, with, note, url; under teaching also courses). Usage: include cv-list.html items=cv.positions {%- endcomment -%}
+{%- comment -%} A dated list of CV entries from cv.yml (fields years, title, place, with, note, url; under teaching also courses). On German pages the fields ending in "_de" are used where they exist (years_de, title_de, place_de, note_de; for courses topic_de, text_de, sessions_de). Usage: include cv-list.html items=cv.positions {%- endcomment -%}
+{%- assign i18n = site.data.i18n[page.lang] | default: site.data.i18n.en -%}
+{%- assign cvl_de = false %}{% if page.lang == "de" %}{% assign cvl_de = true %}{% endif -%}
 <dl class="cv-list">
 {%- for e in include.items %}
-  <dt>{{ e.years }}</dt>
+  {%- capture e_years %}{% include l.html o=e k="years" %}{% endcapture %}
+  {%- capture e_title %}{% include l.html o=e k="title" %}{% endcapture %}
+  {%- capture e_place %}{% include l.html o=e k="place" %}{% endcapture %}
+  {%- capture e_note %}{% include l.html o=e k="note" %}{% endcapture %}
+  <dt>{{ e_years }}</dt>
   <dd>
-    {%- assign main = e.title | markdownify | remove: "<p>" | remove: "</p>" | strip %}
-    {%- if e.url %}<a href="{{ e.url | relative_url }}">{{ main }}</a>{% else %}{{ main }}{% endif %}
-    {%- if e.place %}, {{ e.place }}{% endif %}
-    {%- if e.with %} (with {{ e.with }}){% endif %}
-    {%- if e.note %}<span class="cv-note">{{ e.note | markdownify | remove: "<p>" | remove: "</p>" | strip }}</span>{% endif %}
+    {%- assign main = e_title | markdownify | remove: "<p>" | remove: "</p>" | strip %}
+    {%- if e.url %}<a href="{% include lurl.html u=e.url %}">{{ main }}</a>{% else %}{{ main }}{% endif %}
+    {%- if e_place != "" %}, {{ e_place }}{% endif %}
+    {%- if e.with %} ({{ i18n.cv_with }} {{ e.with }}){% endif %}
+    {%- if e_note != "" %}<span class="cv-note">{{ e_note | markdownify | remove: "<p>" | remove: "</p>" | strip }}</span>{% endif %}
     {%- if e.courses %}
     <ul class="cv-courses">
       {%- for c in e.courses %}
-      <li>{{ c.term }}{% if c.kind %}, {{ c.kind | downcase }}{% endif %}: {% if c.title %}“{{ c.title }}”{% else %}{{ c.topic | markdownify | remove: "<p>" | remove: "</p>" | strip }}{% endif %}
-        {%- if c.text %}<span class="cv-note">{{ c.text | markdownify | remove: "<p>" | remove: "</p>" | strip }}</span>{% endif %}
-        {%- if c.sessions or c.readings %}
+      {%- assign c_term = c.term %}
+      {%- if cvl_de %}{% assign c_term = c.term | replace: "Autumn semester", "Herbstsemester" | replace: "Spring semester", "Frühjahrssemester" | replace: "Summer semester", "Sommersemester" | replace: "Winter semester", "Wintersemester" %}{% endif %}
+      {%- capture c_topic %}{% include l.html o=c k="topic" %}{% endcapture %}
+      {%- capture c_text %}{% include l.html o=c k="text" %}{% endcapture %}
+      {%- assign c_sessions = c.sessions %}{% if cvl_de and c.sessions_de %}{% assign c_sessions = c.sessions_de %}{% endif %}
+      <li>{{ c_term }}{% if c.kind %}, {% if cvl_de %}{{ c.kind }}{% else %}{{ c.kind | downcase }}{% endif %}{% endif %}: {% if c.title %}{% if cvl_de %}„{{ c.title }}“{% else %}“{{ c.title }}”{% endif %}{% else %}{{ c_topic | markdownify | remove: "<p>" | remove: "</p>" | strip }}{% endif %}
+        {%- if c_text != "" %}<span class="cv-note">{{ c_text | markdownify | remove: "<p>" | remove: "</p>" | strip }}</span>{% endif %}
+        {%- if c_sessions or c.readings %}
         <details class="talks cv-syllabus">
-          <summary>{% if c.sessions %}Session plan{% if c.readings %} and readings{% endif %}{% else %}Readings{% endif %}</summary>
-          {%- if c.sessions %}
+          <summary>{% if c_sessions %}{{ i18n.cv_session_plan }}{% if c.readings %} {{ i18n.cv_and_readings }}{% endif %}{% else %}{{ i18n.cv_readings }}{% endif %}</summary>
+          {%- if c_sessions %}
           <ol>
-            {%- for s in c.sessions %}
+            {%- for s in c_sessions %}
             <li>{{ s | markdownify | remove: "<p>" | remove: "</p>" | strip }}</li>
             {%- endfor %}
           </ol>
           {%- endif %}
           {%- if c.readings %}
-          <p class="cv-syllabus-head">Readings</p>
+          <p class="cv-syllabus-head">{{ i18n.cv_readings }}</p>
           <ul>
             {%- for r in c.readings %}
-            <li>{{ r | markdownify | remove: "<p>" | remove: "</p>" | strip }}</li>
+            {%- capture r_text %}{% include lbib.html s=r %}{% endcapture %}
+            <li>{{ r_text | markdownify | remove: "<p>" | remove: "</p>" | strip }}</li>
             {%- endfor %}
           </ul>
           {%- endif %}

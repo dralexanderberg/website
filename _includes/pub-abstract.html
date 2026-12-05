@@ -1,12 +1,15 @@
-{%- comment -%} The abstract of a publication, folded: abstract: and keywords: in publications.yml. Used by pub-cite.html (Publications, Research) and diary-entry.html (Work Diary). Usage: include pub-abstract.html pub=p {%- endcomment -%}
+{%- comment -%} The abstract of a publication, folded: abstract: and keywords: in publications.yml (abstract_lang: the language of the abstract, if not English). Used by pub-cite.html (Publications, Research) and diary-entry.html (Work Diary). Usage: include pub-abstract.html pub=p {%- endcomment -%}
+{%- assign i18n = site.data.i18n[page.lang] | default: site.data.i18n.en -%}
 {%- assign abs_pub = include.pub -%}
 {%- if abs_pub.abstract %}
+{%- assign abs_lang = abs_pub.abstract_lang | default: "en" %}
+{%- assign abs_pg = page.lang | default: "en" %}
 <details class="talks pub-abstract">
-  <summary>Abstract</summary>
+  <summary>{{ i18n.abstract }}</summary>
   <div class="abstract-text">
-    {{ abs_pub.abstract | markdownify }}
+    <div{% if abs_lang != abs_pg %} lang="{{ abs_lang }}"{% endif %}>{{ abs_pub.abstract | markdownify }}</div>
     {%- if abs_pub.keywords %}
-    <p class="abstract-keywords"><span>Keywords</span> {{ abs_pub.keywords }}</p>
+    <p class="abstract-keywords"><span class="kw-label">{{ i18n.keywords }}</span> <span{% if abs_lang != abs_pg %} lang="{{ abs_lang }}"{% endif %}>{{ abs_pub.keywords }}</span></p>
     {%- endif %}
   </div>
 </details>
