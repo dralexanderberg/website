@@ -1,0 +1,6 @@
+{%- comment -%} A bibliographic text ("Name (eds.)", "pp. 7–18") in the language of the page: on German pages "Name (Hg.)", "S. 7–18". Usage: include lbib.html s=p.in_editors {%- endcomment -%}
+{%- assign lb = include.s | append: "" -%}
+{%- if page.lang == "de" -%}
+  {%- assign lb = lb | replace: "(eds.)", "(Hg.)" | replace: "(ed.)", "(Hg.)" | replace: " pp. ", " S. " | replace: " p. ", " S. " | replace: " ch. ", " Kap. " -%}
+{%- endif -%}
+{{- lb -}}

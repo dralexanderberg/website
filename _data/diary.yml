@@ -18,6 +18,9 @@
 #   title: Title of the work       # … OR a title written here
 #   note: One short sentence.      # shown on the home page
 #   more: A longer description.    # shown only on the Work Diary page
+#   note_de: Ein kurzer Satz.      # optional: German versions for the pages under /de/
+#                                  # (also label_de, title_de, status_de, more_de); without
+#                                  # them the German page shows the English text
 #   status: submitted, under review
 #   link: https://…
 #
@@ -30,27 +33,37 @@
   date: 2026-11-05
   title: Zur Bedeutung der literarischen Form der Philosophie. Hegels Phänomenologie des Geistes, Wittgensteins Philosophische Untersuchungen und das System der Literatur
   note: Habilitation thesis. The part on Hegel’s Phenomenology of Spirit is largely complete; I am now writing the part on the literary form of Wittgenstein’s Philosophical Investigations.
+  note_de: Habilitationsschrift. Der Teil zu Hegels Phänomenologie des Geistes ist weitgehend abgeschlossen; zurzeit schreibe ich den Teil zur literarischen Form von Wittgensteins Philosophischen Untersuchungen.
   link: /research/#habilitation    # what the thesis is about: on the Research page
 
 - stage: progress
   date: 2026-10-23
   label: Up next
+  label_de: Als Nächstes
   title: Die Liebe zum Wissen ablegen. Hegel und Wittgenstein als gegenläufige Weisheitskritiken
   note: For the new series Weisheit und Weisheitskritik. Philosophische Erkundungen, ed. Moritz R. Pretzsch & Jan Kerkmann (Velbrück Wissenschaft).
+  note_de: Für die neue Reihe Weisheit und Weisheitskritik. Philosophische Erkundungen, hg. von Moritz R. Pretzsch & Jan Kerkmann (Velbrück Wissenschaft).
 
 - stage: progress
   date: 2026-10-23
   label: Planned
+  label_de: Geplant
   pub: wittgenstein-and-hegel-elements
   note: Elements in the Philosophy of Ludwig Wittgenstein, ed. David G. Stern (Cambridge University Press).
+  note_de: Elements in the Philosophy of Ludwig Wittgenstein, hg. von David G. Stern (Cambridge University Press).
   more: >-
     It will bring together what five conferences, two anthologies, one monograph
     and a series of articles and talks on Wittgenstein and Hegel have yielded,
     in a compact yet narratively accessible form.
+  more_de: >-
+    Es soll zusammenführen, was fünf Tagungen, zwei Sammelbände, eine Monographie und eine
+    Reihe von Aufsätzen und Vorträgen zu Wittgenstein und Hegel ergeben haben – in kompakter
+    und doch erzählerisch zugänglicher Form.
 
 - stage: progress
   date: 2026-10-23
   label: In preparation
+  label_de: In Vorbereitung
   conf: literary-form-conference   # title and link from conferences.yml
 
 # ---------------------------------------------------- Under review / in press
@@ -59,20 +72,27 @@
   date: 2026-11-20
   pub: goethe-influence-phenomenology
   note: For Goethe and Philosophy, ed. Jan Kerkmann & Moritz Pretzsch (Springer, 2026).
+  note_de: Für Goethe and Philosophy, hg. von Jan Kerkmann & Moritz Pretzsch (Springer, 2026).
   status: submitted, under review
+  status_de: eingereicht, in Begutachtung
 
 - stage: review
   date: 2026-10-23
   pub: literarische-form-phaenomenologie
   note: Hegel-Jahrbuch 2024, ed. Brady Bowman, Myriam Gerhard & Jure Zovko (Duncker & Humblot).
+  note_de: Hegel-Jahrbuch 2024, hg. von Brady Bowman, Myriam Gerhard & Jure Zovko (Duncker & Humblot).
   status: accepted, awaiting publication
+  status_de: angenommen, im Erscheinen
 
 - stage: review
   date: 2026-10-23
   pub: synthesis-philosophica-41-1
   title: "Special issue: Wittgenstein and Hegel on Normativity and Rationality"
+  title_de: "Themenheft: Wittgenstein and Hegel on Normativity and Rationality"
   note: Ed. Alexander Berg & Kenan Šljivo, Synthesis Philosophica 41/1, with my article Possibility and Probability – Wittgenstein in Russia, and the Curious Case of the Yellow Book. Presented at the XXXVI International Hegel Congress, Rome, Sept. 2026.
+  note_de: Hg. von Alexander Berg & Kenan Šljivo, Synthesis Philosophica 41/1, mit meinem Aufsatz Possibility and Probability – Wittgenstein in Russia, and the Curious Case of the Yellow Book. Vorgestellt auf dem XXXVI. Internationalen Hegel-Kongress, Rom, Sept. 2026.
   status: completed, awaiting publication
+  status_de: abgeschlossen, im Erscheinen
 
 # --------------------------------------------------------- Recently published
 
@@ -80,23 +100,29 @@
   date: 2026-07-01
   pub: photography-of-everyday-life
   note: In Wittgenstein and Popular Culture (Anthem Press).
+  note_de: "In: Wittgenstein and Popular Culture (Anthem Press)."
 
 - stage: published
   date: 2026-09-01
   label: Talk
+  label_de: Vortrag
   title: Goethe’s Artistic Influence on the Phenomenology of Spirit
   note: XXXVI International Hegel Congress, Rome.
+  note_de: XXXVI. Internationaler Hegel-Kongress, Rom.
 
 - stage: published
   date: 2026-09-01
   label: Book presentation
+  label_de: Buchvorstellung
   title: Wittgenstein and Hegel on Normativity and Rationality
   note: Synthesis Philosophica special issue. XXXVI International Hegel Congress, Rome.
+  note_de: Themenheft von Synthesis Philosophica. XXXVI. Internationaler Hegel-Kongress, Rom.
 
 - stage: published
   date: 2025-10-01
   pub: wittgenstein-classical-german-philosophy
   note: Ed. with Denys Kaidalov (De Gruyter).
+  note_de: Hg. mit Denys Kaidalov (De Gruyter).
 
 - stage: published
   date: 2025-04-01

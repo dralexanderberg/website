@@ -12,6 +12,10 @@
 #     note: An extra line
 #     url: https://…                   # links the main line
 #
+# German CV (/de/lebenslauf/): fields ending in "_de" replace the English ones where they exist
+# (years_de, title_de, place_de, note_de; for courses topic_de, text_de, sessions_de; grants_note_de;
+# languages native_de, fluent_de, basic_de). Semester names are translated by themselves.
+#
 # Courses (only under teaching) – template for one course, see README section 8:
 #     courses:
 #       - term: Winter semester 2013/14
@@ -28,27 +32,37 @@ positions:
 
 - years: 2023–2024
   title: Feodor Lynen Research Fellow of the Alexander von Humboldt Foundation
+  title_de: Feodor Lynen-Forschungsstipendiat der Alexander von Humboldt-Stiftung
   place: University of Konstanz
+  place_de: Universität Konstanz
   with: Albrecht Koschorke
 
 - years: 2021–2023
   title: Feodor Lynen Research Fellow of the Alexander von Humboldt Foundation
+  title_de: Feodor Lynen-Forschungsstipendiat der Alexander von Humboldt-Stiftung
   place: Deutsches Seminar, University of Zurich
+  place_de: Deutsches Seminar, Universität Zürich
   with: Frauke Berndt
 
 - years: 2019–2021
   title: Research Associate
+  title_de: Wissenschaftlicher Mitarbeiter
   place: Institute of Philosophy, TU Dresden
+  place_de: Institut für Philosophie, TU Dresden
   with: Thomas Rentsch
 
 - years: "2020"
   title: DAAD Postdoctoral Fellow
+  title_de: Postdoc-Stipendiat des DAAD
   place: Deutsches Seminar, University of Zurich
+  place_de: Deutsches Seminar, Universität Zürich
   with: Frauke Berndt
 
 - years: 2018–2019
   title: Research stay and teaching assignments
+  title_de: Forschungsaufenthalt und Lehraufträge
   place: Faculty of Humanities, Charles University Prague
+  place_de: Fakultät für Humanwissenschaften, Karls-Universität Prag
   with: Karel Novotný
 
 education:
@@ -57,46 +71,60 @@ education:
 # has not yet opened a procedure. After submission (README section 8):
 #   years: "2027"                  # the year of submission
 #   title: Habilitation thesis submitted to the Faculty of Arts and Social Sciences, University of Zurich
+#   title_de: Habilitationsschrift eingereicht bei der Philosophischen Fakultät der Universität Zürich
 - years: in progress
+  years_de: laufend
   title: Habilitation project
+  title_de: Habilitationsprojekt
   note: "Thesis: *Zur Bedeutung der literarischen Form der Philosophie. Hegels Phänomenologie des Geistes, Wittgensteins Philosophische Untersuchungen und das System der Literatur*"
+  note_de: "Habilitationsschrift: *Zur Bedeutung der literarischen Form der Philosophie. Hegels Phänomenologie des Geistes, Wittgensteins Philosophische Untersuchungen und das System der Literatur*"
   url: /research/#habilitation
 
 - years: "2018"
   title: Dr. phil., *summa cum laude*
   place: TU Dresden and Charles University Prague (joint doctorate, cotutelle)
+  place_de: TU Dresden und Karls-Universität Prag (binationale Promotion, Cotutelle)
   note: "Thesis: *Absolutes Wissen und Grundlose Gewissheit – Hegel und Wittgenstein*, published as *Wittgensteins Hegel* (2021). Supervisors: Thomas Rentsch and Hans Rainer Sepp"
+  note_de: "Dissertation: *Absolutes Wissen und Grundlose Gewissheit – Hegel und Wittgenstein*, erschienen als *Wittgensteins Hegel* (2021). Betreuer: Thomas Rentsch und Hans Rainer Sepp"
 
 - years: "2013"
   title: Magister Artium in Philosophy
+  title_de: Magister Artium in Philosophie
   place: TU Dresden
   note: "Thesis: *Transzendenz bei Hegel und Heidegger*, written in the Collaborative Research Centre (SFB) 804 “Transzendenz und Gemeinsinn”. Studies of philosophy, art history and psychology at TU Dresden, the Sorbonne (Paris) and the University of Florence"
+  note_de: "Magisterarbeit: *Transzendenz bei Hegel und Heidegger*, entstanden im Sonderforschungsbereich 804 „Transzendenz und Gemeinsinn“. Studium der Philosophie, Kunstgeschichte und Psychologie an der TU Dresden, der Sorbonne (Paris) und der Universität Florenz"
 
 research_stays:
 
 - years: "2016"
   title: Visiting scholar, Department of Philosophy
+  title_de: Gastwissenschaftler, Department of Philosophy
   place: University of Chicago
   with: James Conant
 
 - years: "2016"
   title: Archival research at the Wren Library
+  title_de: Archivforschung in der Wren Library
   place: Trinity College Cambridge
 
 - years: 2014–2015
   title: Research assignment at the Wittgenstein Archives at the University of Bergen
+  title_de: Forschungsaufenthalt am Wittgenstein-Archiv der Universität Bergen
   with: Alois Pichler
 
 teaching:
 
 - years: "2022"
   title: MA course (teaching assignment)
+  title_de: Masterseminar (Lehrauftrag)
   place: Deutsches Seminar, University of Zurich
+  place_de: Deutsches Seminar, Universität Zürich
   courses:
     - term: Autumn semester 2022
       kind: Seminar
       title: Literarisch denken. Eine Literaturgeschichte der Philosophie
       text: "A literary history of philosophy reads philosophical works explicitly as literary texts, attending above all to the relation between literary form and philosophical content. The seminar examined literary forms in major works from Hegel to Adorno and related them to key texts of literary theory. Taught in German, as a colloquium for the MA programmes in Modern German Literature and in Literature, Knowledge, Culture; 31 registered students, assessed by essays. English title: *Literary Thinking. A Literary History of Philosophy*."
+      text_de: "Eine Literaturgeschichte der Philosophie liest philosophische Werke ausdrücklich als literarische Texte und achtet vor allem auf das Verhältnis von literarischer Form und philosophischem Gehalt. Das Seminar untersuchte literarische Formen in Hauptwerken von Hegel bis Adorno und setzte sie zu Schlüsseltexten der Literaturtheorie in Beziehung. Als Kolloquium für die Masterstudiengänge Neuere deutsche Literatur sowie Literatur, Wissen, Kultur; 31 angemeldete Studierende, Leistungsnachweis durch Essays."
       sessions:
         - "Christiane Schildknecht on the literary forms of philosophy"
         - "Wittgenstein, the prefaces to the *Tractatus* and the *Philosophical Investigations*"
@@ -110,16 +138,33 @@ teaching:
         - "Albrecht Koschorke, “Codes und Narrative”"
         - "Hannah Arendt, *Vita activa*"
         - "Theodor W. Adorno, *Minima Moralia*"
+      sessions_de:
+        - "Christiane Schildknecht zu den literarischen Formen der Philosophie"
+        - "Wittgenstein, die Vorworte zum *Tractatus* und zu den *Philosophischen Untersuchungen*"
+        - "Julia Kristeva, „Bachtin, das Wort, der Dialog und der Roman“"
+        - "Hegel, *Phänomenologie des Geistes*: „Die Bildung“"
+        - "Hegel über Platons Dialoge; Michel Foucault, „Was ist ein Autor?“"
+        - "Nietzsche, *Also sprach Zarathustra*"
+        - "Paul de Man, „Der Widerstand gegen die Theorie“"
+        - "Heidegger, *Sein und Zeit*"
+        - "Christine Abbt und Christian Benne, eine Literaturphilosophie (mit ihrem Workshop an der Universität Zürich)"
+        - "Albrecht Koschorke, „Codes und Narrative“"
+        - "Hannah Arendt, *Vita activa*"
+        - "Theodor W. Adorno, *Minima Moralia*"
 
 - years: 2018–2019
   title: Courses on philosophy and literature (teaching assignments)
+  title_de: Lehrveranstaltungen zu Philosophie und Literatur (Lehraufträge)
   place: Faculty of Humanities, Charles University Prague
+  place_de: Fakultät für Humanwissenschaften, Karls-Universität Prag
   note: Supervision of two MA theses in philosophy
+  note_de: Betreuung von zwei Masterarbeiten in Philosophie
   courses:
     - term: Summer semester 2019
       kind: Seminar
       title: Philosophy and Literature
       text: Since the linguistic turn, philosophy has had to reflect on how its insights are mediated by language – including the literary forms of its works. The seminar examined, on classical works and recent research, how far the literary form of philosophical works shapes their content as philosophical knowledge.
+      text_de: Seit dem linguistic turn muss die Philosophie darüber nachdenken, wie ihre Einsichten sprachlich vermittelt sind – auch durch die literarischen Formen ihrer Werke. Das Seminar untersuchte an klassischen Werken und neuerer Forschung, wie weit die literarische Form philosophischer Werke ihren Gehalt als philosophische Erkenntnis prägt.
       sessions:
         - Dieter Henrich I
         - Dieter Henrich II
@@ -134,6 +179,20 @@ teaching:
         - "Steffen Martus, “Die Selbstanregung des Werks”"
         - Hans Blumenberg, metaphorology I
         - Hans Blumenberg, metaphorology II
+      sessions_de:
+        - Dieter Henrich I
+        - Dieter Henrich II
+        - Wittgenstein I
+        - Wittgenstein II
+        - "Frauke Berndt, *Poema/Gedicht*"
+        - Alexander Gottlieb Baumgarten I
+        - Alexander Gottlieb Baumgarten II
+        - "Gottfried Gabriel, „Literarische Form und nicht-propositionale Erkenntnis“"
+        - "Thomas Rentsch, „Die Kultur der quaestio“"
+        - "Carlos Spoerhase, „Was ist ein Werk?“"
+        - "Steffen Martus, „Die Selbstanregung des Werks“"
+        - Hans Blumenberg, Metaphorologie I
+        - Hans Blumenberg, Metaphorologie II
       readings:
         - "Dieter Henrich: *Werke im Werden. Über die Genesis philosophischer Einsichten*, München 2011"
         - "Irina Wutsdorff: “Philosophie und Literatur – Erkenntnis und Darstellung. Einführende Bemerkungen zu einem komplizierten Verhältnis”, in: Catrin Misselhorn, Schamma Schahadat, Irina Wutsdorff (eds.): *Erkenntnis und Darstellung. Formen der Philosophie und der Literatur*, Paderborn 2011, pp. 7–18"
@@ -147,6 +206,7 @@ teaching:
       kind: Seminar
       title: Philosophers and Transcendence
       text: What does transcendence mean in philosophical, theological or artistic contexts, and does it have a historical or social dimension of its own? The seminar pursued these questions through key analyses by Hegel, Heidegger, Husserl, Charles Taylor and others.
+      text_de: Was bedeutet Transzendenz in philosophischen, theologischen oder künstlerischen Zusammenhängen, und hat sie eine eigene historische oder gesellschaftliche Dimension? Das Seminar verfolgte diese Fragen anhand zentraler Analysen von Hegel, Heidegger, Husserl, Charles Taylor und anderen.
       sessions:
         - Hegel I
         - Hegel II
@@ -161,6 +221,20 @@ teaching:
         - George Berkeley
         - Kierkegaard
         - Merleau-Ponty
+      sessions_de:
+        - Hegel I
+        - Hegel II
+        - Heidegger I
+        - Heidegger II
+        - Hegel und Heidegger im Vergleich
+        - Charles Taylor I
+        - Charles Taylor II
+        - Husserl
+        - Meister Eckhart
+        - Nikolaus von Kues
+        - George Berkeley
+        - Kierkegaard
+        - Merleau-Ponty
       readings:
         - "Alexander Berg: *Transzendenz bei Hegel und Heidegger*, Nordhausen 2012"
         - "Aleš Novák (ed.): *Grenzen der Transzendenz*, Nordhausen 2013"
@@ -172,29 +246,40 @@ teaching:
     - term: Winter semester 2018/19
       kind: Seminar
       topic: Reading Hegel’s *Phenomenology of Spirit*
+      topic_de: Lektüre von Hegels *Phänomenologie des Geistes*
       text: The *Phenomenology* is one of the most famous works in the history of philosophy, but its dense style makes it hard to enter. The seminar offered a way in for beginners, with advanced readers welcome. Assessed by essays.
+      text_de: Die *Phänomenologie* gehört zu den berühmtesten Werken der Philosophiegeschichte, doch ihr dichter Stil erschwert den Einstieg. Das Seminar bot Anfängern einen Zugang; Fortgeschrittene waren willkommen. Leistungsnachweis durch Essays.
     - term: Winter semester 2018/19
       kind: Seminar
       topic: Wittgenstein’s philosophical development and its Cambridge background
+      topic_de: Wittgensteins philosophische Entwicklung und ihr Cambridger Hintergrund
       text: When Wittgenstein came to Cambridge in 1911, analytic philosophy was just emerging, shaped by the debate between his teachers Bertrand Russell and G. E. Moore and the British Hegelians F. H. Bradley and J. M. E. McTaggart. The seminar discussed the main stages of Wittgenstein’s thought against this background. Assessed by essays.
+      text_de: Als Wittgenstein 1911 nach Cambridge kam, entstand die analytische Philosophie gerade erst, geprägt von der Debatte zwischen seinen Lehrern Bertrand Russell und G. E. Moore und den britischen Hegelianern F. H. Bradley und J. M. E. McTaggart. Das Seminar besprach die Hauptstationen von Wittgensteins Denken vor diesem Hintergrund. Leistungsnachweis durch Essays.
 
 - years: "2016"
   title: Seminar on Wittgenstein’s early philosophy
   place: Charles University Prague
+  title_de: Seminar zu Wittgensteins Frühphilosophie
+  place_de: Karls-Universität Prag
   note: "The *Tractatus* and the *Notes on Logic*, read together with the debate on the “resolute reading” (Cora Diamond, James Conant, P. M. S. Hacker, Silver Bronzo)"
+  note_de: "Der *Tractatus* und die *Notes on Logic*, gelesen zusammen mit der Debatte um die resolute Lesart („resolute reading“: Cora Diamond, James Conant, P. M. S. Hacker, Silver Bronzo)"
 
 - years: 2013–2014
   title: Seminars on Wittgenstein’s philosophy (teaching assignments, with examinations)
+  title_de: Seminare zu Wittgensteins Philosophie (Lehraufträge, mit Prüfungen)
   place: Institute of Philosophy, TU Dresden
+  place_de: Institut für Philosophie, TU Dresden
   courses:
     - term: Summer semester 2014
       kind: Seminar
       title: "Ludwig Wittgenstein: Über Gewißheit"
       text: "Written until a few days before his death, *On Certainty* can be read as Wittgenstein’s philosophical testament. The seminar introduced his late thought and its place in the wider discourse of philosophy through a problem-oriented reading of selected sections. Taught in German, for BA and teacher-training modules (philosophy and ethics). Text: Ludwig Wittgenstein, *Über Gewißheit*, Frankfurt am Main: Suhrkamp 1984."
+      text_de: "Bis wenige Tage vor seinem Tod geschrieben, lässt sich *Über Gewißheit* als Wittgensteins philosophisches Testament lesen. Das Seminar führte anhand einer problemorientierten Lektüre ausgewählter Abschnitte in sein Spätwerk und dessen Ort im weiteren philosophischen Diskurs ein. Für Module der Bachelor- und Lehramtsstudiengänge (Philosophie und Ethik). Text: Ludwig Wittgenstein, *Über Gewißheit*, Frankfurt am Main: Suhrkamp 1984."
     - term: Winter semester 2013/14
       kind: Seminar
       title: "Ludwig Wittgenstein: Philosophische Untersuchungen"
       text: An introduction to Wittgenstein’s thought through the reading and discussion of sections of the *Philosophical Investigations*. Taught in German.
+      text_de: Eine Einführung in Wittgensteins Denken durch Lektüre und Diskussion von Abschnitten der *Philosophischen Untersuchungen*.
       sessions:
         - Introductory session
         - "§§ 1–25: Language games and meaning I"
@@ -209,6 +294,20 @@ teaching:
         - "§§ 243–280: Private language I"
         - "§§ 281–315: Private language II"
         - "§§ 633–693 and concluding discussion"
+      sessions_de:
+        - Einführungssitzung
+        - "§§ 1–25: Sprachspiele und Bedeutung I"
+        - "§§ 26–43: Sprachspiele und Bedeutung II"
+        - "§§ 44–64: Analyse der Sprache"
+        - "§§ 65–88: Familienähnlichkeit"
+        - "§§ 89–133: Sprache und Philosophie"
+        - "§§ 134–155: Regelfolgen I – Verstehen und Wissen"
+        - "§§ 156–178: Regelfolgen II – Lesen"
+        - "§§ 179–197: Regelfolgen III – Meinen"
+        - "§§ 198–242: Regelfolgen IV – Regel und Lebensform"
+        - "§§ 243–280: Privatsprache I"
+        - "§§ 281–315: Privatsprache II"
+        - "§§ 633–693 und Abschlussdiskussion"
       readings:
         - "Ludwig Wittgenstein: *Philosophische Untersuchungen*, Frankfurt am Main: Suhrkamp 2003"
         - "Eike von Savigny (ed.): *Ludwig Wittgenstein: Philosophische Untersuchungen* (Klassiker Auslegen), Berlin: Akademie Verlag 1998"
@@ -224,40 +323,55 @@ teaching:
 # is kept privately, outside this public repository. The postdoctoral fellowships stand
 # under "positions" and are named in grants_note, which appears above this list.
 grants_note: "The Feodor Lynen Research Fellowship of the Alexander von Humboldt Foundation (2021–2024) and the DAAD postdoctoral fellowship (2020) are listed under [Positions and fellowships](#positions)."
+grants_note_de: "Das Feodor Lynen-Forschungsstipendium der Alexander von Humboldt-Stiftung (2021–2024) und das Postdoc-Stipendium des DAAD (2020) stehen unter [Stellen und Stipendien](#positions)."
 
 grants:
 
 - years: "2019"
   title: Publication grant from the Förderungsfonds Wissenschaft of VG Wort for *Wittgensteins Hegel* (Wilhelm Fink, 2021)
+  title_de: Druckkostenzuschuss des Förderungsfonds Wissenschaft der VG Wort für *Wittgensteins Hegel* (Wilhelm Fink, 2021)
 
 - years: 2016–2017
   title: Three grants of the Graduate Academy of TU Dresden (Excellence Initiative)
+  title_de: Drei Förderungen der Graduiertenakademie der TU Dresden (Exzellenzinitiative)
   note: "For a research stay at the University of Chicago (2016) and for the first conference of the series “Wittgenstein & Hegel”, [Dresden 2017](/conferences/#dresden-2017); completion scholarship for the final phase of the doctorate (2017)"
+  note_de: "Für einen Forschungsaufenthalt an der University of Chicago (2016) und für die erste Tagung der Reihe „Wittgenstein & Hegel“, [Dresden 2017](/de/tagungen/#dresden-2017); Abschlussstipendium für die Endphase der Promotion (2017)"
 
 - years: 2015–2016
   title: Annual scholarship for doctoral candidates of the German Academic Exchange Service (DAAD), at Charles University Prague
+  title_de: Jahresstipendium für Doktorandinnen und Doktoranden des Deutschen Akademischen Austauschdienstes (DAAD), an der Karls-Universität Prag
 
 service:
 
 - years: "2023"
   title: Member of the appointment committee for the Assistant Professorship (Tenure Track) in Quantitative Methods of Intervention and Evaluation
+  title_de: Mitglied der Berufungskommission für die Assistenzprofessur mit Tenure Track für Quantitative Methoden der Interventions- und Evaluationsforschung
   place: Department of Psychology, University of Zurich
+  place_de: Psychologisches Institut, Universität Zürich
   note: Delegate of the Association of Advanced Researchers and Lecturers of the University of Zurich (VFFL)
+  note_de: Delegierter der Vereinigung der fortgeschrittenen Forschenden und Lehrenden der Universität Zürich (VFFL)
 
 - years: 2016–2024
   title: Organization of international conferences and workshops, among them the series “Wittgenstein & Hegel” (2017–2024)
+  title_de: Organisation internationaler Tagungen und Workshops, darunter die Reihe „Wittgenstein & Hegel“ (2017–2024)
   url: /conferences/
 
 - title: Peer review for *Topoi* (Springer Nature)
+  title_de: Gutachten für *Topoi* (Springer Nature)
 
 outreach:
 
 - years: "2021"
   title: Live talk at the Burgtheater Vienna on the premiere of *Alles, was der Fall ist*
+  title_de: Live-Gespräch am Burgtheater Wien zur Premiere von *Alles, was der Fall ist*
   note: "#wittgenlive, the Burgtheater’s live talk series on Instagram, 5 June 2021"
+  note_de: "#wittgenlive, die Live-Gesprächsreihe des Burgtheaters auf Instagram, 5. Juni 2021"
   url: https://youtu.be/CW4igHfgXno
 
 languages:
   native: German
   fluent: English, Italian, French
   basic: Latin, Czech, Norwegian, Russian
+  native_de: Deutsch
+  fluent_de: Englisch, Italienisch, Französisch
+  basic_de: Latein, Tschechisch, Norwegisch, Russisch

@@ -19,6 +19,7 @@
 #                                  # | (leave out once published). "submitted" and "planned" are
 #                                  # not counted in the CV and not in the BibTeX file.
 #   note: any additional remark
+#   note_de: Bemerkung auf Deutsch # optional, for the German pages (also cover_credit_de)
 #   abstract: |-                   # optional: shown folded below the entry (Publications, Research,
 #     The text of the abstract.    # Work Diary); *italics* for titles, an empty line between paragraphs
 #   keywords: One; Two; Three      # optional: shown below the abstract
@@ -82,11 +83,13 @@
   publisher: Wilhelm Fink Verlag, Paderborn
   date: 2021
   note: with the support of the VG Wort Science Promotion Fund
+  note_de: gefördert vom Förderungsfonds Wissenschaft der VG Wort
   isbn: "978-3-7705-6570-2"
   url: https://doi.org/10.30965/9783846765708
   cover: /images/covers/wittgensteins-hegel.jpg
   cover_height: 659
   cover_credit: "Cover: Wittgenstein, Ms 131, p. 154 – The Master and Fellows of Trinity College Cambridge"
+  cover_credit_de: "Umschlag: Wittgenstein, Ms 131, S. 154 – The Master and Fellows of Trinity College Cambridge"
   reviews:
     - by: Peter Eschweiler
       source: Bibliographie zur Symbolik, Ikonographie und Mythologie 54/2021, pp. 22–23
@@ -128,6 +131,7 @@
   cover_height: 654
   endorsements_source:
     label: publisher’s page
+    label_de: Verlagsseite
     url: https://doi.org/10.1515/9783110698497
   endorsements:
     - by: Michael Beaney (Humboldt University of Berlin, University of Aberdeen)
@@ -154,6 +158,7 @@
       lang: fr
       quote: "… ce très riche ouvrage, qui est assurément à inclure parmi les contributions significatives aux études hégéliennes."
       translation: "… this very rich work, which certainly belongs among the significant contributions to Hegel studies."
+      translation_de: "… dieses sehr reichhaltige Werk, das gewiss zu den bedeutenden Beiträgen der Hegel-Forschung zu zählen ist."
     - by: Guido Tana (University of Pavia)
       source: "“Unlikely Bedfellows? On a recent rapprochement between Hegel and Wittgenstein”, Verifiche 49 (1–2), 2020, pp. 333–346"
       quote: "… this collection is the first systematic collective attempt in establishing a background on which future engagement on the topics of idealism and language can be played out, and it should serve as the benchmark for future endeavors on the topic."
@@ -224,6 +229,7 @@
   cover: /images/covers/wittgenstein-and-popular-culture.jpg
   cover_height: 660
   cover_credit: "Cover: Felix Bennett, after Lichtenstein"
+  cover_credit_de: "Umschlag: Felix Bennett, nach Lichtenstein"
 
 - id: introduction-classical-german-philosophy
   type: article
@@ -418,8 +424,10 @@
 - id: wittgenstein-nachlass-idp
   type: online
   title: Proofreading of the normalized transcription of Wittgenstein’s Nachlass, coded in XML
+  title_de: Korrektur der normalisierten, in XML kodierten Transkription von Wittgensteins Nachlass
   in: "Wittgenstein, Ludwig: Interactive Dynamic Presentation (IDP) of Ludwig Wittgenstein’s philosophical Nachlass [wittgensteinonline.no]"
   publisher: Wittgenstein Archives at the University of Bergen (WAB) under the direction of Alois Pichler
+  publisher_de: Wittgenstein-Archiv der Universität Bergen (WAB) unter der Leitung von Alois Pichler
   date: 2016–
   manuscripts:
     - "Ms-115: XI, Philosophische Bemerkungen"

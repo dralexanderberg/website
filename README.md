@@ -21,8 +21,13 @@ Diese Website wird von GitHub Pages aus den Dateien in diesem Repository erzeugt
 | `texts/` | PDFs der „Selected texts“ | Startseite, Publications |
 | `_tools/texts/` | Quellen und Satzprogramm der drei vorhandenen PDFs in `texts/` (siehe Abschnitt 4); erscheint nicht auf der Website | – |
 | `berg-publications.bib` | BibTeX-Datei aller Publikationen, wird automatisch aus `publications.yml` erzeugt (siehe Abschnitt 7) | Publications (Download) |
+| `_data/i18n.yml` | Menü, Überschriften und kurze Hinweise auf Englisch und Deutsch (siehe Abschnitt 9) | alle Seiten |
+| `_data/prose.yml` | längere Texte in beiden Sprachen: Vorstellung auf der Startseite, Einführung zur Tagungsreihe, Impressum, Datenschutz | Startseite, Conferences, Contact |
+| `de/` | die deutschen Seiten (nur Kopf mit Titel und Beschreibung; der Inhalt kommt aus denselben Daten wie die englischen) | alexanderberg.ch/de/ |
 
 Am Anfang jeder Datei in `_data/` steht eine **Vorlage** für einen neuen Eintrag (die Zeilen mit `#` sind Kommentare und erscheinen nicht auf der Seite).
+
+**Deutsche Fassung:** Die Website gibt es auch auf Deutsch, unter alexanderberg.ch/de/. Für die deutschen Seiten bekommt ein Text ein zweites Feld mit `_de` am Ende, z. B. `note_de:` neben `note:`. Fehlt es, erscheint dort der englische Text; man muss also nichts doppelt schreiben. Einzelheiten in Abschnitt 9.
 
 ## So bearbeitet man eine Datei (am Rechner und auf dem iPhone)
 
@@ -56,7 +61,7 @@ Die Stufen heißen:
 - `stage: review` → „Under review / in press“
 - `stage: published` → „Recently published“ (als `date` dann das Erscheinungsdatum)
 
-Bei Bedarf auch die Zeile `status:` anpassen (z. B. `status: accepted, awaiting publication`) oder löschen.
+Bei Bedarf auch die Zeile `status:` anpassen (z. B. `status: accepted, awaiting publication`) oder löschen, ebenso `status_de:` (z. B. `status_de: angenommen, im Erscheinen`).
 
 Unter „Recently published“ zeigt die Startseite immer die **drei neuesten** Einträge; ältere wandern von selbst ins Archiv auf der Seite „Work Diary“. Die Zahl drei lässt sich in `_config.yml` bei `diary_recent_count` ändern.
 
@@ -171,20 +176,37 @@ Diese Felder nutzt vor allem die BibTeX-Datei:
 
 Die Seite **CV** (alexanderberg.ch/cv/) entsteht aus **`_data/cv.yml`**; sie ersetzt die frühere Seite „About“ (alte Links auf /about/ führen automatisch zur CV-Seite).
 
-**Derzeit ausgeschaltet** (seit November 2026, bis zur Einreichung der Habilitation): In `cv/index.html` steht oben die Zeile `published: false`. Solange sie dort steht, wird die Seite nicht erzeugt, fehlt im Menü und in der Sitemap, alexanderberg.ch/cv/ zeigt „Seite nicht gefunden“, und /about/ führt zur Startseite. **Zum Einschalten** die Zeile `published: false` löschen und speichern; nach ein bis zwei Minuten sind Seite und Menüpunkt „CV“ wieder da. Danach in der Google Search Console unter „URL-Prüfung“ für `https://alexanderberg.ch/cv/` „Indexierung beantragen“ (und einen etwaigen Entfernungsantrag unter „Entfernen“ abbrechen). Die Daten in `_data/cv.yml` bleiben unverändert erhalten und können weiter gepflegt werden; sie stehen allerdings, wie das ganze Repository, öffentlich auf GitHub. Die Zahlen unter „Publications and talks“ zählt die Seite selbst aus `publications.yml` und `talks.yml`, die Mitgliedschaften kommen aus `memberships.yml`.
+**Derzeit ausgeschaltet** (seit November 2026, bis zur Einreichung der Habilitation): In `cv/index.html` und in der deutschen Fassung `de/lebenslauf/index.html` steht oben die Zeile `published: false`. Solange sie dort steht, wird die Seite nicht erzeugt, fehlt im Menü und in der Sitemap, alexanderberg.ch/cv/ zeigt „Seite nicht gefunden“, und /about/ führt zur Startseite. **Zum Einschalten** die Zeile `published: false` in beiden Dateien löschen und speichern; nach ein bis zwei Minuten sind die Seiten und die Menüpunkte „CV“ und „Lebenslauf“ wieder da. Danach in der Google Search Console unter „URL-Prüfung“ für `https://alexanderberg.ch/cv/` und `https://alexanderberg.ch/de/lebenslauf/` „Indexierung beantragen“ (und einen etwaigen Entfernungsantrag unter „Entfernen“ abbrechen). Die Daten in `_data/cv.yml` bleiben unverändert erhalten und können weiter gepflegt werden; sie stehen allerdings, wie das ganze Repository, öffentlich auf GitHub. Die Zahlen unter „Publications and talks“ zählt die Seite selbst aus `publications.yml` und `talks.yml`, die Mitgliedschaften kommen aus `memberships.yml`.
 
-**Bis zur Abgabe der Habilitation** erscheint sie überall als Projekt und ohne Universität, weil die Fakultät noch kein Verfahren eröffnet hat: im Lebenslauf und auf der Forschungsseite „Habilitation project“, im Work Diary „Habilitation thesis“, auf der Startseite „I am completing my habilitation thesis“. Auch die strukturierten Daten für Suchmaschinen (`_includes/person-jsonld.html`) nennen keine heutige Zugehörigkeit, nur die Universitäten der Abschlüsse (TU Dresden, Karls-Universität). **Nach der Abgabe:**
+**Bis zur Abgabe der Habilitation** erscheint sie überall als Projekt und ohne Universität, weil die Fakultät noch kein Verfahren eröffnet hat: im Lebenslauf und auf der Forschungsseite „Habilitation project“ („Habilitationsprojekt“), im Work Diary „Habilitation thesis“ („Habilitationsschrift“), auf der Startseite „I am completing my habilitation thesis“ („Zurzeit schließe ich meine Habilitationsschrift ab“). Auch die strukturierten Daten für Suchmaschinen (`_includes/person-jsonld.html`) nennen keine heutige Zugehörigkeit, nur die Universitäten der Abschlüsse (TU Dresden, Karls-Universität). **Nach der Abgabe:**
 
-1. `_data/cv.yml`, erster Eintrag unter `education`: `years: "2027"` (das Jahr der Abgabe) und `title: Habilitation thesis submitted to the Faculty of Arts and Social Sciences, University of Zurich`; die Vorlage steht als Kommentar darüber.
-2. `_data/research.yml`, unter `habilitation:`: `note: Habilitation thesis, submitted to the Faculty of Arts and Social Sciences, University of Zurich (2027)`.
-3. `_data/diary.yml`, Eintrag der Habilitation: `stage: review`, `date:` auf das Datum der Abgabe, `note:` etwa „Submitted to the Faculty of Arts and Social Sciences, University of Zurich.“
-4. `index.html`: „I am completing my habilitation thesis.“ ersetzen, etwa durch „In 2027 I submitted my habilitation thesis to the University of Zurich.“
+1. `_data/cv.yml`, erster Eintrag unter `education`: `years: "2027"` (das Jahr der Abgabe; die Zeile `years_de: laufend` löschen), `title: Habilitation thesis submitted to the Faculty of Arts and Social Sciences, University of Zurich` und `title_de: Habilitationsschrift eingereicht bei der Philosophischen Fakultät der Universität Zürich`; die Vorlage steht als Kommentar darüber.
+2. `_data/research.yml`, unter `habilitation:`: `note: Habilitation thesis, submitted to the Faculty of Arts and Social Sciences, University of Zurich (2027)` und `note_de: Habilitationsschrift, eingereicht bei der Philosophischen Fakultät der Universität Zürich (2027)`.
+3. `_data/diary.yml`, Eintrag der Habilitation: `stage: review`, `date:` auf das Datum der Abgabe, `note:` etwa „Submitted to the Faculty of Arts and Social Sciences, University of Zurich.“ und `note_de:` etwa „Eingereicht bei der Philosophischen Fakultät der Universität Zürich.“
+4. `_data/prose.yml`, unter `home_intro:`: im englischen Text „I am completing my habilitation thesis.“ ersetzen, etwa durch „In 2027 I submitted my habilitation thesis to the University of Zurich.“, im deutschen „Zurzeit schließe ich meine Habilitationsschrift ab.“ etwa durch „2027 habe ich meine Habilitationsschrift an der Universität Zürich eingereicht.“
 5. Den Lebenslauf einschalten (siehe oben).
 
 - **Neuer Eintrag:** in der passenden Liste (`positions`, `education`, `research_stays`, `teaching`, `grants`, `service`, `outreach`) **ganz oben**, nach der Vorlage am Dateianfang. Die Postdoc-Stipendien (Lynen, DAAD) stehen unter `positions` (mit Gastinstitution und Betreuer), damit die Laufbahn lückenlos erscheint; der Satz `grants_note:` verweist unter „Grants and scholarships“ darauf. Unter `grants` steht eine **Auswahl**: kompetitive Förderungen mit bekanntem Namen (VG Wort, DAAD, Graduiertenakademie/Exzellenzinitiative), ohne Beträge; mehrere Förderungen desselben Gebers in einem Eintrag. Kleinere Förderungen (Mobilitäts- und Reisestipendien, das reguläre Doktorandenstipendium) bleiben außen vor; die Forschungsaufenthalte selbst stehen unter `research_stays`. Die vollständige Liste liegt privat, nicht im Repository: Das Repository ist öffentlich, auch nicht angezeigte Einträge in `cv.yml` wären für jeden lesbar. `years:` ist der Zeitraum, wie er erscheinen soll; ohne `years:` bleibt die Datumsspalte leer (so bei den Gutachten für *Topoi*, deren Jahr noch fehlt).
 - **Lehrveranstaltung ergänzen:** beim Eintrag der Universität unter `courses:` einen Kurs mit `term:` (z. B. `Winter semester 2014/15`), `kind:` (z. B. `Seminar`) und `title:` (offizieller Titel, erscheint in Anführungszeichen; ist er nicht bekannt, stattdessen `topic:` mit einer Beschreibung, ohne Anführungszeichen); optional `text:` (ein, zwei Sätze), `sessions:` (Sitzungsplan) und `readings:` (Literatur). Sitzungsplan und Literatur erscheinen eingeklappt; Beispiel: das Seminar zu den *Philosophischen Untersuchungen* (Winter 2013/14). Für eine neue Universität einen neuen Eintrag unter `teaching:` anlegen.
 - **Nur Berufliches:** keine Geburtsdaten, Adressen, Familienangaben und keine Namen von Studierenden (es genügt z. B. „Supervision of two MA theses“). Seminarpläne vor dem Übernehmen auf private Kontaktdaten prüfen.
 - **Als PDF:** Die Seite ist für den Druck eingerichtet. Im Browser „Drucken“ und dann „Als PDF sichern“ wählen: Es entsteht ein Lebenslauf von etwa drei Seiten mit Webadresse, ORCID und Stand (Monat und Jahr); Menü und Fußzeile fallen weg, bei den Lehrveranstaltungen stehen nur Semester und Titel (Beschreibungen und Sitzungspläne bleiben auf der Website).
+
+## 9. Deutsche Fassung
+
+Die englische Website bleibt die Hauptseite (alexanderberg.ch). Jede Seite gibt es auch auf Deutsch, unter alexanderberg.ch/de/: Startseite `/de/`, Forschung `/de/forschung/`, Arbeitstagebuch `/de/arbeitstagebuch/`, Publikationen `/de/publikationen/`, Vorträge `/de/vortraege/`, Tagungen `/de/tagungen/`, Kontakt `/de/kontakt/` und, sobald eingeschaltet, Lebenslauf `/de/lebenslauf/`. Oben rechts im Kopf jeder Seite führt ein kleiner Knopf („Deutsch“ bzw. „English“) zur selben Seite in der anderen Sprache. Es gibt keine automatische Umleitung nach der Sprache des Browsers. Suchmaschinen erfahren über unsichtbare Angaben im Seitenkopf (`hreflang`), welche Seiten zusammengehören.
+
+**Wo die deutschen Texte stehen:**
+
+- **Menü, Überschriften und kurze Hinweise** („Aktualisiert“, „Rezension“, „im Erscheinen“ …): `_data/i18n.yml`, unter `en:` und `de:`.
+- **Längere Texte** – die Vorstellung auf der Startseite, die Einführung zur Tagungsreihe, Impressum und Datenschutz: `_data/prose.yml`, jeweils unter `en:` und `de:`. Links in den deutschen Texten führen auf die deutschen Seiten (`/de/…`).
+- **Texte einzelner Einträge** stehen in ihrer eigenen Datei, die deutsche Fassung in einem zweiten Feld mit `_de` am Ende: z. B. `note_de:` im Work Diary, `text_de:` und `title_de:` auf der Forschungsseite, `title_de:`, `place_de:`, `note_de:` im Lebenslauf, `note_de:` bei einem Vortrag oder einer Publikation. **Fehlt ein `_de`-Feld, erscheint auf der deutschen Seite der englische Text.**
+- In Feldern mit einer Adresse (`link:`, `url:`) genügt die englische Adresse, etwa `/research/#habilitation`; die deutsche Seite setzt die deutsche Adresse selbst ein.
+
+**Von selbst übersetzt** werden Datumsangaben („9–11 Sept. 2024“ wird „9.–11. Sept. 2024“, „Monday“ wird „Montag“), Semesterbezeichnungen im Lebenslauf, „(eds.)“ als „(Hg.)“ und „pp.“ als „S.“ in Literaturangaben sowie einige Städte in Klammern hinter Namen („(Zurich)“ wird „(Zürich)“).
+
+**In der Originalsprache bleiben** die Titel von Publikationen, Vorträgen und Tagungen, die Orte der Vorträge, Zitate aus Rezensionen und die Abstracts englischer Texte.
+
+**Technisch:** Der Inhalt jeder Seite steht einmal in `_includes/pages/` und wird von beiden Sprachfassungen benutzt; die Dateien `research/index.html` und `de/forschung/index.html` enthalten nur Titel, Beschreibung, Sprache (`lang: en` bzw. `lang: de`) und dieselbe Kennung (`ref: research`), über die der Sprachknopf die Gegenseite findet. Eine neue Seite braucht deshalb beide Dateien mit derselben `ref`.
 
 ## Technisches (nur zur Information)
 

@@ -1,25 +1,29 @@
-{%- comment -%} One bibliographic entry from publications.yml: the title on the first line, where it was published and the links below it. Usage: include pub-cite.html pub=p {%- endcomment -%}
+{%- comment -%} One bibliographic entry from publications.yml: the title on the first line, where it was published and the links below it. Labels in the language of the page (i18n.yml); on German pages note_de is used for the note. Usage: include pub-cite.html pub=p {%- endcomment -%}
+{%- assign i18n = site.data.i18n[page.lang] | default: site.data.i18n.en -%}
 {%- assign p = include.pub -%}
-{%- capture bracket -%}{{ p.publisher }}{% if p.date %} {{ p.date }}{% endif %}{% if p.pages %}: {{ p.pages }}{% endif %}{% if p.note %}, {{ p.note }}{% endif %}{%- endcapture -%}
-{%- capture link_label -%}{% if p.url_label %}{{ p.url_label }}{% elsif p.url contains "doi.org/" %}doi:{{ p.url | split: "doi.org/" | last }}{% elsif p.url contains ".pdf" %}PDF{% else %}Publisher{% endif %}{%- endcapture -%}
-{%- assign href = p.url -%}{%- unless p.url contains "://" %}{% assign href = p.url | relative_url %}{% endunless -%}
+{%- capture p_note %}{% include l.html o=p k="note" %}{% endcapture -%}
+{%- capture p_date %}{% include ldate.html d=p.date %}{% endcapture -%}
+{%- capture bracket -%}{{ p.publisher }}{% if p.date %} {{ p_date }}{% endif %}{% if p.pages %}: {{ p.pages }}{% endif %}{% if p_note != "" %}, {{ p_note }}{% endif %}{%- endcapture -%}
+{%- capture link_label -%}{% if p.url_label %}{{ i18n.labels[p.url_label] | default: p.url_label }}{% elsif p.url contains "doi.org/" %}doi:{{ p.url | split: "doi.org/" | last }}{% elsif p.url contains ".pdf" %}PDF{% else %}{{ i18n.link_publisher }}{% endif %}{%- endcapture -%}
+{%- capture href %}{% include lurl.html u=p.url %}{% endcapture -%}
 {%- capture where -%}
-{%- if p.editors %}{{ p.editors }} (eds.){% endif -%}
-{%- if p.in %}{% if p.editors %}, {% endif %}{% if p.type == "edited" %}{{ p.in }}{% else %}in: <cite>{{ p.in }}</cite>{% endif %}{% endif -%}
-{%- if p.in_editors %}, {{ p.in_editors }}{% endif -%}
-{%- if p.series %}{% if p.editors or p.in %}, {% endif %}{{ p.series }}{% endif -%}
+{%- if p.editors %}{{ p.editors }} {{ i18n.eds }}{% endif -%}
+{%- if p.in %}{% if p.editors %}, {% endif %}{% if p.type == "edited" %}{{ p.in }}{% else %}{{ i18n.in }} <cite>{{ p.in }}</cite>{% endif %}{% endif -%}
+{%- if p.in_editors %}, {% include lbib.html s=p.in_editors %}{% endif -%}
+{%- if p.series %}{% if p.editors or p.in %}, {% endif %}{% include lbib.html s=p.series %}{% endif -%}
 {%- endcapture -%}
+{%- capture pc_reviews_url %}{% include lurl.html u='/publications/' %}#reviews-{{ p.id }}{% endcapture -%}
 <span class="pub-title">{% if p.type == "translation" %}{{ p.author }}, {% endif %}{% if p.type == "monograph" or p.type == "edited" %}<cite>{{ p.title }}</cite>{% else %}{{ p.title }}{% endif %}</span>
-{%- if p.status %} <span class="pub-status">{{ p.status }}</span>{% endif %}
+{%- if p.status %} <span class="pub-status">{{ i18n.status[p.status] | default: p.status }}</span>{% endif %}
 <span class="pub-meta">{{ where }}
 {%- if bracket != "" %}{% if where != "" %} [{{ bracket }}]{% else %}{{ bracket }}{% endif %}{% endif -%}
 {%- comment %} ISBN only for books without DOI; for chapters and DOI books it goes into the BibTeX file alone {% endcomment -%}
 {%- if p.isbn %}{% if p.type == "monograph" or p.type == "edited" %}{% unless p.url contains "doi.org/" %} – <span class="isbn">ISBN {{ p.isbn }}</span>{% endunless %}{% endif %}{% endif -%}
 {%- if p.url %} – <a href="{{ href }}">{{ link_label }}</a>{% endif -%}
-{%- if p.toc %} – <a href="{{ p.toc | relative_url }}">Table of contents (PDF)</a>{% endif -%}
-{%- if p.reviews %} – <a href="{{ '/publications/' | relative_url }}#reviews-{{ p.id }}">{% if p.reviews.size == 1 %}Review{% else %}Reviews ({{ p.reviews.size }}){% endif %}</a>{% endif -%}
-{%- if p.discussed %} – <a href="{{ '/publications/' | relative_url }}#reviews-{{ p.id }}">Discussed in reviews ({{ p.discussed.size }})</a>{% endif -%}
-{%- if p.endorsements %} – <a href="{{ '/publications/' | relative_url }}#reviews-{{ p.id }}">Endorsements</a>{% endif -%}
-{%- if site.data.selected_texts %}{% assign st = site.data.selected_texts | where: "pub", p.id | first %}{% if st.file %} – <a href="{{ st.file | relative_url }}">{{ st.version | capitalize }} (PDF)</a>{% endif %}{% if st.open_access %} – <a href="{{ st.open_access }}">Free download at the publisher</a>{% endif %}{% endif -%}
+{%- if p.toc %} – <a href="{{ p.toc | relative_url }}">{{ i18n.toc_pdf }}</a>{% endif -%}
+{%- if p.reviews %} – <a href="{{ pc_reviews_url }}">{% if p.reviews.size == 1 %}{{ i18n.review_1 }}{% else %}{{ i18n.review_n }} ({{ p.reviews.size }}){% endif %}</a>{% endif -%}
+{%- if p.discussed %} – <a href="{{ pc_reviews_url }}">{{ i18n.discussed_in_reviews }} ({{ p.discussed.size }})</a>{% endif -%}
+{%- if p.endorsements %} – <a href="{{ pc_reviews_url }}">{{ i18n.endorsements }}</a>{% endif -%}
+{%- if site.data.selected_texts %}{% assign pc_st = site.data.selected_texts | where: "pub", p.id | first %}{% if pc_st.file %}{% assign pc_version = i18n.versions[pc_st.version] | default: pc_st.version %} – <a href="{{ pc_st.file | relative_url }}">{% include ucfirst.html s=pc_version %} (PDF)</a>{% endif %}{% if pc_st.open_access %} – <a href="{{ pc_st.open_access }}">{{ i18n.free_download }}</a>{% endif %}{% endif -%}
 </span>
 {%- include pub-abstract.html pub=p %}

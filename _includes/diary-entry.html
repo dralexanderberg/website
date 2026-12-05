@@ -1,18 +1,28 @@
+{%- comment -%} One entry of the Work Diary (diary.yml). On German pages the fields ending in "_de" (label_de, title_de, note_de, status_de, more_de) are used where they exist. {%- endcomment -%}
+{%- assign i18n = site.data.i18n[page.lang] | default: site.data.i18n.en -%}
 {%- assign e = include.entry -%}
 {%- assign p = nil -%}
 {%- assign c = nil -%}
 {%- if e.pub %}{% assign p = site.data.publications | where: "id", e.pub | first %}{% endif -%}
 {%- if e.conf %}{% assign confs = site.data.conferences.in_preparation | concat: site.data.conferences.further | concat: site.data.conferences.series %}{% assign c = confs | where: "id", e.conf | first %}{% endif -%}
-{%- assign title = e.title | default: p.title | default: c.title -%}
-{%- assign link = e.link -%}
-{%- if link == nil and c %}{% capture link %}{{ '/conferences/' | relative_url }}#{{ c.id }}{% endcapture %}{% endif -%}
+{%- capture e_title %}{% include l.html o=e k="title" %}{% endcapture -%}
+{%- if e_title == "" and p %}{% assign e_title = p.title %}{% endif -%}
+{%- if e_title == "" and c %}{% capture e_title %}{% include l.html o=c k="title" %}{% endcapture %}{% endif -%}
+{%- assign link = nil -%}
+{%- if e.link %}{% capture link %}{% include lurl.html u=e.link %}{% endcapture %}{% endif -%}
+{%- if link == nil and c %}{% capture link %}{% include lurl.html u='/conferences/' %}#{{ c.id }}{% endcapture %}{% endif -%}
 {%- if link == nil and p.url %}{% unless p.url contains "PLACEHOLDER" %}{% assign link = p.url %}{% endunless %}{% endif -%}
+{%- capture e_label %}{% include l.html o=e k="label" %}{% endcapture -%}
+{%- capture e_note %}{% include l.html o=e k="note" %}{% endcapture -%}
+{%- capture e_status %}{% include l.html o=e k="status" %}{% endcapture -%}
+{%- capture e_more %}{% include l.html o=e k="more" %}{% endcapture -%}
+{%- assign e_month = e.date | date: "%-m" | minus: 1 -%}
 <li class="entry" data-date="{{ e.date | date: '%Y-%m-%d' }}">
-  {% if e.label %}<span class="entry-label">{{ e.label }}</span>{% endif %}
-  <span class="entry-title">{% if link %}<a href="{{ link }}">{{ title }}</a>{% else %}{{ title }}{% endif %}</span>
-  {% if e.note %}<span class="entry-note">{{ e.note }}</span>{% endif %}
-  {% if e.status %}<span class="entry-status">{{ e.status | capitalize }}.</span>{% endif %}
-  {% if include.more and e.more %}<span class="entry-more">{{ e.more }}</span>{% endif %}
-  <span class="entry-date">{% if e.stage == "published" %}{% else %}Updated {% endif %}<time datetime="{{ e.date | date: '%Y-%m-%d' }}">{{ e.date | date: "%b %Y" }}</time></span>
+  {% if e_label != "" %}<span class="entry-label">{{ e_label }}</span>{% endif %}
+  <span class="entry-title">{% if link %}<a href="{{ link }}">{{ e_title }}</a>{% else %}{{ e_title }}{% endif %}</span>
+  {% if e_note != "" %}<span class="entry-note">{{ e_note }}</span>{% endif %}
+  {% if e_status != "" %}<span class="entry-status">{% include ucfirst.html s=e_status %}.</span>{% endif %}
+  {% if include.more and e_more != "" %}<span class="entry-more">{{ e_more }}</span>{% endif %}
+  <span class="entry-date">{% if e.stage == "published" %}{% else %}{{ i18n.updated }} {% endif %}<time datetime="{{ e.date | date: '%Y-%m-%d' }}">{{ i18n.months_short[e_month] }} {{ e.date | date: "%Y" }}</time></span>
   {%- if p.abstract %}{% include pub-abstract.html pub=p %}{% endif %}
 </li>

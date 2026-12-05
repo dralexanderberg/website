@@ -9,6 +9,7 @@
 #   url: https://…                 # optional: event page
 #   video: https://youtu.be/…      # optional: recording (linked, never embedded)
 #   note: One sentence on the talk # optional: shown below the entry; *italics* possible
+#   note_de: Ein Satz auf Deutsch  # optional, for the German page; titles and venues stay as given
 #   id: short-name                 # optional: needed only to show the talk on the Research page
 
 - title: Goethe’s Artistic Influence on the Phenomenology of Spirit
@@ -116,6 +117,7 @@
   year: 2021
   video: https://youtu.be/CW4igHfgXno
   note: On the *Tractatus* as a poetic, almost musical work, on the First World War as a turning point in its writing, and on Wittgenstein as a detective who first looks at what is the case.
+  note_de: Über den *Tractatus* als poetisches, fast musikalisches Werk, über den Ersten Weltkrieg als Wendepunkt in seiner Entstehung und über Wittgenstein als Detektiv, der zuerst darauf schaut, was der Fall ist.
 
 - title: Hegels Phänomenologie des Geistes in einer Literaturgeschichte der Philosophie
   venue: 33rd International Hegel Congress, Warsaw, panel Contexts and Discussions. Classical German Philosophy – June 2021

@@ -1,0 +1,20 @@
+{%- comment -%} A date written as text ("9–11 Sept. 2024", "Monday, 9 Sept. 2024", "July 2026") in the language of the page: on German pages "9.–11. Sept. 2024", "Montag, 9. Sept. 2024", "Juli 2026". Usage: include ldate.html d=c.dates {%- endcomment -%}
+{%- assign ld = include.d | append: "" -%}
+{%- if page.lang == "de" -%}
+  {%- assign ld = ld | replace: "Monday", "Montag" | replace: "Tuesday", "Dienstag" | replace: "Wednesday", "Mittwoch" | replace: "Thursday", "Donnerstag" | replace: "Friday", "Freitag" | replace: "Saturday", "Samstag" | replace: "Sunday", "Sonntag" -%}
+  {%- assign ld = ld | replace: "January", "Januar" | replace: "February", "Februar" | replace: "March", "März" | replace: "May", "Mai" | replace: "June", "Juni" | replace: "July", "Juli" | replace: "October", "Oktober" | replace: "December", "Dezember" | replace: "Mar.", "März" | replace: "Oct.", "Okt." | replace: "Dec.", "Dez." -%}
+  {%- assign ld_words = ld | split: " " -%}
+  {%- assign ld = "" -%}
+  {%- for w in ld_words -%}
+    {%- assign w_rest = w | remove: "0" | remove: "1" | remove: "2" | remove: "3" | remove: "4" | remove: "5" | remove: "6" | remove: "7" | remove: "8" | remove: "9" | remove: "–" -%}
+    {%- assign w_parts = w | split: "–" -%}
+    {%- assign w_new = w -%}
+    {%- if w_rest == "" and w != "" -%}
+      {%- assign w_day = true -%}
+      {%- for wp in w_parts -%}{%- if wp.size > 2 -%}{%- assign w_day = false -%}{%- endif -%}{%- endfor -%}
+      {%- if w_day -%}{%- assign w_new = w_parts | join: ".–" | append: "." -%}{%- endif -%}
+    {%- endif -%}
+    {%- if forloop.first -%}{%- assign ld = w_new -%}{%- else -%}{%- assign ld = ld | append: " " | append: w_new -%}{%- endif -%}
+  {%- endfor -%}
+{%- endif -%}
+{{- ld -}}

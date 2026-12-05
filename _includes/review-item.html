@@ -1,10 +1,15 @@
-{%- comment -%} One review, a passage about a chapter in a review, or a back-cover endorsement (fields by, source, url, quote, lang, translation). Usage: include review-item.html r=r {%- endcomment -%}
+{%- comment -%} One review, a passage about a chapter in a review, or a back-cover endorsement (fields by, source, url, quote, lang, translation; translation_de for the German pages, where German quotations need none). Usage: include review-item.html r=r {%- endcomment -%}
+{%- assign i18n = site.data.i18n[page.lang] | default: site.data.i18n.en -%}
+{%- assign pg_lang = page.lang | default: "en" -%}
 {%- assign r = include.r -%}
 {%- if r.by %}
 {%- if r.quote %}
-{%- case r.lang %}{% when "de" %}{% assign q1 = "„" %}{% assign q2 = "“" %}{% when "fr" %}{% assign q1 = "«&nbsp;" %}{% assign q2 = "&nbsp;»" %}{% else %}{% assign q1 = "“" %}{% assign q2 = "”" %}{% endcase %}
-<blockquote{% if r.lang %} lang="{{ r.lang }}"{% endif %}><p>{{ q1 }}{{ r.quote }}{{ q2 }}</p></blockquote>
-{%- if r.translation %}<p class="review-translation">“{{ r.translation }}” (my translation)</p>{% endif %}
+{%- assign r_lang = r.lang | default: "en" %}
+{%- case r_lang %}{% when "de" %}{% assign q1 = "„" %}{% assign q2 = "“" %}{% when "fr" %}{% assign q1 = "«&nbsp;" %}{% assign q2 = "&nbsp;»" %}{% else %}{% assign q1 = "“" %}{% assign q2 = "”" %}{% endcase %}
+<blockquote{% if r_lang != pg_lang %} lang="{{ r_lang }}"{% endif %}><p>{{ q1 }}{{ r.quote }}{{ q2 }}</p></blockquote>
+{%- if pg_lang == "de" %}
+{%- if r.translation_de %}<p class="review-translation">„{{ r.translation_de }}“ {{ i18n.my_translation }}</p>{% endif %}
+{%- elsif r.translation %}<p class="review-translation">“{{ r.translation }}” {{ i18n.my_translation }}</p>{% endif %}
 {%- endif %}
-<p class="review-source"><span class="review-by">{{ r.by }}</span>{% if r.source %}, {{ r.source }}{% endif %}{% if r.url %} – <a href="{{ r.url }}">{% if r.url contains "doi.org/" %}doi:{{ r.url | split: "doi.org/" | last }}{% else %}Online{% endif %}</a>{% endif %}</p>
+<p class="review-source"><span class="review-by">{{ r.by }}</span>{% if r.source %}, {% include lbib.html s=r.source %}{% endif %}{% if r.url %} – <a href="{{ r.url }}">{% if r.url contains "doi.org/" %}doi:{{ r.url | split: "doi.org/" | last }}{% else %}{{ i18n.online_label }}{% endif %}</a>{% endif %}</p>
 {%- else %}{{ r }}{% endif -%}

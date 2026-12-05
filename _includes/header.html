@@ -1,18 +1,27 @@
-{%- comment -%} The name at the left leads to the home page. "CV" appears only while the CV page is published (cv/index.html). {%- endcomment -%}
-{%- assign cv_page = site.pages | where: "url", "/cv/" | first -%}
-{%- capture nav -%}Research|/research/,Work Diary|/diary/,Publications|/publications/,Talks|/talks/,Conferences|/conferences/,{% if cv_page %}CV|/cv/,{% endif %}Contact|/contact/{%- endcapture -%}
-{%- assign nav = nav | split: "," -%}
+{%- comment -%}
+  The name at the left leads to the home page in the language of the page. The menu items are in
+  i18n.yml (nav); an item appears only if its page exists in this language, so "CV" / "Lebenslauf"
+  shows only while the CV page is published. The last item leads to the same page in the other
+  language (the twin with the same "ref"), or to its home page if there is no twin.
+{%- endcomment -%}
+{%- assign i18n = site.data.i18n[page.lang] | default: site.data.i18n.en -%}
+{%- assign h_lang = page.lang | default: "en" -%}
+{%- assign h_home = site.pages | where: "ref", "home" | where: "lang", h_lang | first -%}
+{%- assign h_other = nil -%}
+{%- if page.ref %}{% assign h_other = site.pages | where: "ref", page.ref | where: "lang", i18n.switch_lang | first %}{% endif -%}
+{%- unless h_other %}{% assign h_other = site.pages | where: "ref", "home" | where: "lang", i18n.switch_lang | first %}{% endunless -%}
 <header class="site-header">
   <div class="wrap header-inner">
-    <a class="site-name" href="{{ '/' | relative_url }}"{% if page.url == "/" %} aria-current="page"{% endif %}>Alexander Berg</a>
-    <nav aria-label="Main">
+    <a class="site-name" href="{{ h_home.url | default: '/' | relative_url }}"{% if page.ref == "home" %} aria-current="page"{% endif %}>Alexander Berg</a>
+    <nav aria-label="{{ i18n.nav_label }}">
       <ul>
-      {%- for item in nav %}
-        {%- assign parts = item | split: "|" %}
-        {%- assign current = false %}
-        {%- assign start = page.url | slice: 0, parts[1].size %}{% if start == parts[1] %}{% assign current = true %}{% endif %}
-        <li><a href="{{ parts[1] | relative_url }}"{% if current %} aria-current="page"{% endif %}>{{ parts[0] }}</a></li>
+      {%- for item in i18n.nav %}
+        {%- assign target = site.pages | where: "ref", item.ref | where: "lang", h_lang | first %}
+        {%- if target %}
+        <li><a href="{{ target.url | relative_url }}"{% if page.ref == item.ref %} aria-current="page"{% endif %}>{{ item.label }}</a></li>
+        {%- endif %}
       {%- endfor %}
+        <li class="lang-switch"><a href="{{ h_other.url | relative_url }}" lang="{{ i18n.switch_lang }}" hreflang="{{ i18n.switch_lang }}" title="{{ i18n.switch_title }}">{{ i18n.switch_label }}</a></li>
       </ul>
     </nav>
   </div>

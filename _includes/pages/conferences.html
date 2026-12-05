@@ -1,0 +1,79 @@
+{%- comment -%} Body of the Conferences page, for both languages (conferences/ and de/tagungen/). Titles of conferences and talks stay in their original language. {%- endcomment -%}
+{%- assign i18n = site.data.i18n[page.lang] | default: site.data.i18n.en -%}
+{%- assign pg_lang = page.lang | default: "en" -%}
+{%- assign conf = site.data.conferences %}
+<h1>{{ i18n.conferences_h }}</h1>
+
+<nav class="toc" aria-label="{{ i18n.toc_label }}">
+  {%- if conf.in_preparation %}<a href="#in-preparation">{{ i18n.in_preparation }}</a> {% endif %}<a href="#series">{{ i18n.toc_series }}</a> <a href="#volumes">{{ i18n.toc_volumes }}</a>{% if conf.further %} <a href="#further">{{ i18n.toc_further }}</a>{% endif %}
+  <span class="toc-sub">{{ i18n.toc_series_sub }} {% for c in conf.series %}<a href="#{{ c.id }}">{% include l.html o=c k="city" %} {{ c.start | date: "%Y" }}</a> {% endfor %}</span>
+</nav>
+
+{%- if conf.in_preparation %}
+<section id="in-preparation" aria-labelledby="in-preparation-h">
+  <h2 id="in-preparation-h">{{ i18n.in_preparation }}</h2>
+  <ul class="biblio">
+  {%- for o in conf.in_preparation %}
+    <li{% if o.id %} id="{{ o.id }}"{% endif %}>{% include conf-line.html conf=o %}</li>
+  {%- endfor %}
+  </ul>
+</section>
+{%- endif %}
+
+<section id="series" aria-labelledby="series-h">
+<h2 id="series-h">{{ i18n.series_h }}</h2>
+
+<div class="prose">
+{{ site.data.prose.series_intro[pg_lang] | markdownify }}
+</div>
+
+{%- for c in conf.series %}
+{%- assign videos = c.talks | where_exp: "t", "t.video" %}
+{%- capture c_place %}{% include l.html o=c k="place" %}{% endcapture %}
+{%- capture c_dates %}{% include ldate.html d=c.dates %}{% endcapture %}
+<section class="conf" id="{{ c.id }}" aria-labelledby="{{ c.id }}-h">
+  <h3 id="{{ c.id }}-h"><span class="conf-city">{% include l.html o=c k="city" %} {{ c.start | date: "%Y" }}</span> {{ c.title }}</h3>
+  <p class="conf-meta">{{ c_dates }} · {{ c_place }}</p>
+  {%- if c.poster %}
+  {%- assign poster_pdf = c.files | where: "label", "Poster" | first %}
+  {%- assign ph = c.poster_height | default: 676 %}
+  <figure class="conf-poster{% if ph < 480 %} conf-poster-wide{% endif %}">
+    <a href="{{ poster_pdf.file | default: c.poster | relative_url }}"><img src="{{ c.poster | relative_url }}" width="480" height="{{ ph }}" loading="lazy" alt="{{ i18n.poster_of_conference }} {% if pg_lang == 'de' %}„{{ c.title }}“{% else %}“{{ c.title }}”{% endif %}, {{ c_place }}, {{ c_dates }}"></a>
+    {%- if c.poster_by or c.poster_note or c.poster_photo %}<figcaption>{% include poster-credit.html c=c %}</figcaption>{% endif %}
+  </figure>
+  {%- endif %}
+  <dl class="conf-facts">
+    <dt>{{ i18n.f_organizers }}</dt><dd>{% include lnames.html s=c.organizers %}</dd>
+    {%- if c.keynotes %}<dt>{{ i18n.f_keynotes }}</dt><dd>{% include lnames.html s=c.keynotes %}</dd>{% endif %}
+    {%- if c.led_by %}<dt>{{ i18n.f_led_by }}</dt><dd>{% include lnames.html s=c.led_by %}</dd>{% endif %}
+    {%- if c.partners %}<dt>{{ i18n.f_partners }}</dt><dd>{% include lnames.html s=c.partners %}</dd>{% endif %}
+    {%- if c.support %}<dt>{{ i18n.f_support }}</dt><dd>{% include l.html o=c k="support" %}</dd>{% endif %}
+    {%- if c.url %}<dt>{{ i18n.f_website }}</dt><dd><a href="{{ c.url }}">{{ c.url | remove_first: "https://" | remove_first: "http://" | split: "/" | first }}</a></dd>{% endif %}
+    {%- if c.files %}<dt>{{ i18n.f_documents }}</dt><dd>{% for f in c.files %}<a href="{{ f.file | relative_url }}">{{ i18n.file_labels[f.label] | default: f.label }}</a> (PDF){% unless forloop.last %} · {% endunless %}{% endfor %}</dd>{% endif %}
+    {%- if videos.size > 0 %}<dt>{{ i18n.f_recordings }}</dt><dd>{{ videos.size }} {{ i18n.recordings_text }}</dd>{% endif %}
+    {%- if c.volume %}{% assign v = site.data.publications | where: "id", c.volume | first %}<dt>{{ i18n.f_volume }}</dt><dd><a href="{% include lurl.html u='/publications/' %}#{{ v.id }}"><cite>{{ v.title }}</cite></a> ({{ v.publisher | split: "," | first }} {% include ldate.html d=v.date %}{% if v.status %}, {{ i18n.status[v.status] | default: v.status }}{% endif %})</dd>{% endif %}
+  </dl>
+  {%- include talk-list.html talks=c.talks %}
+</section>
+{%- endfor %}
+
+<section class="conf" id="volumes" aria-labelledby="volumes-h">
+  <h3 id="volumes-h">{{ i18n.volumes_h }}</h3>
+  <ul class="biblio">
+  {%- for id in conf.volumes %}{% assign v = site.data.publications | where: "id", id | first %}
+    <li>{% include pub-cover.html pub=v %}{% include pub-cite.html pub=v %}</li>
+  {%- endfor %}
+  </ul>
+</section>
+</section>
+
+{%- if conf.further %}
+<section id="further" aria-labelledby="further-h">
+  <h2 id="further-h">{{ i18n.further_h }}</h2>
+  <ul class="biblio">
+  {%- for o in conf.further %}
+    <li{% if o.id %} id="{{ o.id }}"{% endif %}>{% include conf-line.html conf=o %}</li>
+  {%- endfor %}
+  </ul>
+</section>
+{%- endif %}
