@@ -2,7 +2,8 @@
   The name at the left leads to the home page in the language of the page. The menu items are in
   i18n.yml (nav); an item appears only if its page exists in this language, so "CV" / "Lebenslauf"
   shows only while the CV page is published. The last item leads to the same page in the other
-  language (the twin with the same "ref"), or to its home page if there is no twin.
+  language (the twin with the same "ref"), or to its home page if there is no twin; it is left out
+  while the other language is switched off (_config.yml, exclude: de/).
 {%- endcomment -%}
 {%- assign i18n = site.data.i18n[page.lang] | default: site.data.i18n.en -%}
 {%- assign h_lang = page.lang | default: "en" -%}
@@ -21,7 +22,9 @@
         <li><a href="{{ target.url | relative_url }}"{% if page.ref == item.ref %} aria-current="page"{% endif %}>{{ item.label }}</a></li>
         {%- endif %}
       {%- endfor %}
+        {%- if h_other %}
         <li class="lang-switch"><a href="{{ h_other.url | relative_url }}" lang="{{ i18n.switch_lang }}" hreflang="{{ i18n.switch_lang }}" title="{{ i18n.switch_title }}">{{ i18n.switch_label }}</a></li>
+        {%- endif %}
       </ul>
     </nav>
   </div>

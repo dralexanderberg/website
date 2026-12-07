@@ -48,3 +48,7 @@ exclude:
   - LICENSE
   - Gemfile
   - Gemfile.lock
+  # The German pages (folder de/) are switched off until the habilitation is submitted.
+  # To switch them on, delete the next line; the button "Deutsch" then appears by itself.
+  # (Keep the slash: without it, every file whose name begins with "de" would be left out.)
+  - de/
