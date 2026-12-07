@@ -1,0 +1,62 @@
+# LONGER TEXTS of single pages, in English ("en") and German ("de").
+# Markdown: *italics*, [link text](/address/), an empty line between paragraphs.
+# Links inside the German texts point to the German pages (/de/…).
+
+# Home page, the two paragraphs beside the portrait
+home_intro:
+  en: |-
+    I am a philosopher working in [two fields](/research/). The first, Wittgenstein and Hegel, belongs to philosophy proper: I have written a monograph on it, edited two volumes and a journal special issue, and from 2017 to 2024 initiated and organized, together with colleagues, an international conference series. The second, which I have pursued in Zurich since 2020, is the literary form of philosophy: from the methods of literary studies I develop a method for reading philosophical texts.
+
+    Until recently, I was a Feodor Lynen Research Fellow of the Alexander von Humboldt Foundation at the Universities of Zurich and Konstanz. I am completing my habilitation thesis. It brings both fields together by testing this method on the main works of Hegel and Wittgenstein, the *Phenomenology of Spirit* and the *Philosophical Investigations*.
+  de: |-
+    Ich bin Philosoph und arbeite in [zwei Feldern](/de/forschung/). Das erste, Wittgenstein und Hegel, gehört zur Philosophie im engeren Sinn: Dazu habe ich eine Monographie geschrieben, zwei Bände und ein Themenheft einer Zeitschrift herausgegeben und von 2017 bis 2024 gemeinsam mit Kolleginnen und Kollegen eine internationale Tagungsreihe initiiert und organisiert. Dem zweiten gehe ich seit 2020 in Zürich nach: der literarischen Form der Philosophie. Aus den Methoden der Literaturwissenschaft entwickle ich eine Methode, philosophische Texte zu lesen.
+
+    Bis vor kurzem war ich Feodor Lynen-Forschungsstipendiat der Alexander von Humboldt-Stiftung an den Universitäten Zürich und Konstanz. Zurzeit schließe ich meine Habilitationsschrift ab. Sie führt beide Felder zusammen, indem sie diese Methode an den Hauptwerken Hegels und Wittgensteins erprobt, der *Phänomenologie des Geistes* und den *Philosophischen Untersuchungen*.
+
+# Conferences page, introduction to the series "Wittgenstein & Hegel"
+series_intro:
+  en: |-
+    “Hegel seems to me to be always wanting to say that things which look different are really the same. Whereas my interest is in showing that things which look the same are really different.” Wittgenstein made this remark in a conversation with Maurice O’C. Drury (Rush Rhees, ed., *Recollections of Wittgenstein*, Oxford 1981, p. 157).
+
+    The difference between the two thinkers has seldom been examined in its own right, although it is particularly illuminating today. The division into analytic and continental philosophy is widely regarded as outdated, and the traditions meet in the philosophy of mind, in logic and in the philosophy of science, among other fields. The aim of the series was that the study of Hegel should deepen our understanding of Wittgenstein – and that Wittgenstein scholarship should in turn open up new answers to Hegelian problems.
+
+    The conferences addressed Wittgensteinian motifs in Hegel; Hegelian motifs in Wittgenstein; Wittgenstein’s reception of Hegel; the role of Neo-Hegelianism and British Idealism in the emergence of analytic philosophy; and the difference between the two approaches with regard to the analytic–continental divide.
+
+    Between 2017 and 2024, six conferences took place – in Dresden, Prague, Warsaw, Barcelona, Vienna and Zagreb – and three volumes have come out of them. I initiated the series and was its main organizer; the co-organizers of each conference are named below.
+  de: |-
+    „Hegel seems to me to be always wanting to say that things which look different are really the same. Whereas my interest is in showing that things which look the same are really different.“ Diese Bemerkung machte Wittgenstein im Gespräch mit Maurice O’C. Drury (Rush Rhees, Hg., *Recollections of Wittgenstein*, Oxford 1981, S. 157).
+
+    Die Differenz zwischen beiden Denkern ist selten eigens untersucht worden, obwohl sie gerade heute besonders aufschlussreich ist. Die Einteilung in analytische und kontinentale Philosophie gilt weithin als überholt, und die Traditionen begegnen sich unter anderem in der Philosophie des Geistes, in der Logik und in der Wissenschaftstheorie. Ziel der Reihe war, dass die Beschäftigung mit Hegel unser Verständnis Wittgensteins vertieft – und dass die Wittgenstein-Forschung umgekehrt neue Antworten auf hegelsche Probleme eröffnet.
+
+    Die Tagungen behandelten wittgensteinsche Motive bei Hegel, hegelsche Motive bei Wittgenstein, Wittgensteins Hegel-Rezeption, die Rolle von Neuhegelianismus und Britischem Idealismus bei der Entstehung der analytischen Philosophie sowie die Differenz beider Ansätze im Blick auf die Trennung von analytischer und kontinentaler Philosophie.
+
+    Zwischen 2017 und 2024 fanden sechs Tagungen statt – in Dresden, Prag, Warschau, Barcelona, Wien und Zagreb –, aus denen drei Bände hervorgegangen sind. Ich habe die Reihe initiiert und war ihr Hauptorganisator; die Mitorganisatorinnen und Mitorganisatoren der einzelnen Tagungen sind unten genannt.
+
+# Contact page: the imprint after the name and e-mail address, and the privacy notice
+imprint:
+  en: |-
+    This is a private, non-commercial academic website.
+
+    The handwriting in the page header and behind the mottos on the home page is a detail of Ludwig Wittgenstein’s notebook Ms 131, p. 154, in the Wren Library, Trinity College Cambridge, used with permission: The Master and Fellows of Trinity College Cambridge.
+  de: |-
+    Dies ist eine private, nicht kommerzielle wissenschaftliche Website.
+
+    Die Handschrift im Kopf der Seiten und hinter den Motti auf der Startseite ist ein Ausschnitt aus Ludwig Wittgensteins Notizbuch Ms 131, S. 154, in der Wren Library, Trinity College Cambridge, mit freundlicher Genehmigung: The Master and Fellows of Trinity College Cambridge.
+
+privacy:
+  en: |-
+    This website is hosted on GitHub Pages (GitHub, Inc., USA). When you visit it, GitHub processes technical data such as your IP address in order to deliver the pages and to keep the service secure; see the [GitHub Privacy Statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement).
+
+    The website itself sets no cookies, uses no analytics or tracking, and loads no fonts, scripts or other content from third parties.
+
+    Video recordings are linked, not embedded: YouTube is only contacted if you follow such a link, and from then on YouTube’s privacy policy applies.
+
+    If you write to me by e-mail, I use your address and message only to correspond with you.
+  de: |-
+    Diese Website wird bei GitHub Pages (GitHub, Inc., USA) bereitgestellt. Beim Aufruf verarbeitet GitHub technische Daten wie Ihre IP-Adresse, um die Seiten auszuliefern und den Dienst zu sichern; siehe die [Datenschutzerklärung von GitHub](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement) (auf Englisch).
+
+    Die Website selbst setzt keine Cookies, verwendet keine Analyse- oder Tracking-Werkzeuge und lädt keine Schriften, Skripte oder sonstigen Inhalte von Dritten.
+
+    Videoaufzeichnungen sind verlinkt, nicht eingebettet: YouTube wird erst kontaktiert, wenn Sie einem solchen Link folgen; von da an gilt die Datenschutzerklärung von YouTube.
+
+    Wenn Sie mir eine E-Mail schreiben, verwende ich Ihre Adresse und Ihre Nachricht nur, um mit Ihnen zu korrespondieren.

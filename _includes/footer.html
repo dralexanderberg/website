@@ -1,6 +1,7 @@
+{%- assign i18n = site.data.i18n[page.lang] | default: site.data.i18n.en -%}
 <footer class="site-footer">
   <div class="wrap">
-    <p>Alexander Berg · <a href="{{ '/contact/' | relative_url }}">Contact</a> · <a href="{{ '/contact/#imprint' | relative_url }}">Imprint</a> · <a href="{{ '/contact/#privacy' | relative_url }}">Privacy</a> · No cookies, no tracking.</p>
-    <p class="footer-credit">Handwriting: Ludwig Wittgenstein, Ms 131, p. 154 – The Master and Fellows of Trinity College Cambridge.</p>
+    <p>Alexander Berg · <a href="{% include lurl.html u='/contact/' %}">{{ i18n.footer_contact }}</a> · <a href="{% include lurl.html u='/contact/#imprint' %}">{{ i18n.footer_imprint }}</a> · <a href="{% include lurl.html u='/contact/#privacy' %}">{{ i18n.footer_privacy }}</a> · {{ i18n.footer_note }}</p>
+    <p class="footer-credit">{{ i18n.footer_credit }}</p>
   </div>
 </footer>

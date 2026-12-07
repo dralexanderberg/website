@@ -1,5 +1,7 @@
-{%- comment -%} Book cover beside an entry from publications.yml (fields cover, cover_height, cover_credit). Include it before pub-cite.html, so that it stands at the right of the entry. Usage: include pub-cover.html pub=p {%- endcomment -%}
+{%- comment -%} Book cover beside an entry from publications.yml (fields cover, cover_height, cover_credit; cover_credit_de on German pages). Include it before pub-cite.html, so that it stands at the right of the entry. Usage: include pub-cover.html pub=p {%- endcomment -%}
+{%- assign i18n = site.data.i18n[page.lang] | default: site.data.i18n.en -%}
 {%- assign p = include.pub -%}
 {%- if p.cover %}
-<figure class="pub-cover">{% if p.url %}<a href="{{ p.url }}">{% endif %}<img src="{{ p.cover | relative_url }}" width="440" height="{{ p.cover_height | default: 660 }}" loading="lazy" alt="Cover of {{ p.in | default: p.title }}">{% if p.url %}</a>{% endif %}{% if p.cover_credit %}<figcaption>{{ p.cover_credit }}</figcaption>{% endif %}</figure>
+{%- capture pcv_credit %}{% include l.html o=p k="cover_credit" %}{% endcapture %}
+<figure class="pub-cover">{% if p.url %}<a href="{{ p.url }}">{% endif %}<img src="{{ p.cover | relative_url }}" width="440" height="{{ p.cover_height | default: 660 }}" loading="lazy" alt="{{ i18n.cover_of }} {{ p.in | default: p.title }}">{% if p.url %}</a>{% endif %}{% if pcv_credit != "" %}<figcaption>{{ pcv_credit }}</figcaption>{% endif %}</figure>
 {%- endif %}

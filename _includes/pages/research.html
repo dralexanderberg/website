@@ -1,0 +1,56 @@
+{%- comment -%} Body of the Research page, for both languages (research/ and de/forschung/). Texts from research.yml; German in the fields ending in "_de". {%- endcomment -%}
+{%- assign i18n = site.data.i18n[page.lang] | default: site.data.i18n.en -%}
+{%- assign r = site.data.research %}
+<h1>{{ i18n.research_h }}</h1>
+<p class="lead">{% include l.html o=r k="intro" %}</p>
+<nav class="toc" aria-label="{{ i18n.toc_label }}">
+  {%- for f in r.fields %}<a href="#{{ f.id }}">{% include l.html o=f k="title" %}</a> {% endfor %}{% if r.habilitation %}<a href="#habilitation">{{ i18n.habil_toc }}</a>{% endif %}
+</nav>
+
+{%- for f in r.fields %}
+<section class="field" id="{{ f.id }}" aria-labelledby="{{ f.id }}-h">
+  <h2 id="{{ f.id }}-h">{% include l.html o=f k="title" %}</h2>
+  {%- capture f_text %}{% include l.html o=f k="text" %}{% endcapture %}
+  <div class="prose">{{ f_text | markdownify }}</div>
+  {%- comment %} conferences in preparation in this field, from conferences.yml {% endcomment %}
+  {%- assign planned = site.data.conferences.in_preparation | where: "field", f.id %}
+  {%- for c in planned %}
+  <p class="field-planned"><span class="field-planned-label">{{ i18n.in_preparation }}</span> <a href="{% include lurl.html u='/conferences/' %}#{{ c.id }}">{% include l.html o=c k="title" %}</a>{% if c.dates %}, {% include ldate.html d=c.dates %}{% endif %}{% if c.place %}, {% include l.html o=c k="place" %}{% endif %}</p>
+  {%- endfor %}
+  {%- if f.publications %}
+  <h3>{{ i18n.selected_publications }}</h3>
+  <ul class="biblio">
+    {%- for id in f.publications %}{% assign p = site.data.publications | where: "id", id | first %}{% if p %}
+    <li>{% include pub-cover.html pub=p %}{% include pub-cite.html pub=p %}</li>{% endif %}{% endfor %}
+  </ul>
+  {%- endif %}
+  {%- if f.talks %}
+  <h3>{{ i18n.selected_talks }}</h3>
+  <ul class="biblio">
+    {%- for id in f.talks %}{% assign tk = site.data.talks | where: "id", id | first %}{% if tk %}
+    <li><span class="talk-title">{{ tk.title }}</span> <span class="talk-venue">[{{ tk.venue }}]</span></li>{% endif %}{% endfor %}
+  </ul>
+  {%- endif %}
+  {%- if f.links %}
+  <p class="more">{% for l in f.links %}<a href="{% include lurl.html u=l.url %}">{% include l.html o=l k="label" %}</a>{% unless forloop.last %}<br>{% endunless %}{% endfor %}</p>
+  {%- endif %}
+</section>
+{%- endfor %}
+
+{%- assign h = r.habilitation %}
+{%- if h %}
+<section class="field field-habil" id="habilitation" aria-labelledby="habilitation-h">
+  <h2 id="habilitation-h">{% include l.html o=h k="heading" %}</h2>
+  {%- capture h_note %}{% include l.html o=h k="note" %}{% endcapture %}
+  <p class="habil-title"><cite lang="de">{{ h.title }}</cite>{% if h_note != "" %}<br> <span>{{ h_note }}</span>{% endif %}</p>
+  {%- capture h_text %}{% include l.html o=h k="text" %}{% endcapture %}
+  <div class="prose">{{ h_text | markdownify }}</div>
+  <p class="more"><a href="{% include lurl.html u='/diary/' %}">{{ i18n.habil_more }}</a></p>
+</section>
+{%- endif %}
+
+{%- if r.further %}
+<section class="field-further" aria-label="{{ i18n.further_label }}">
+  <p>{% include l.html o=r k="further" %} <a href="{% include lurl.html u='/publications/' %}">{{ i18n.all_publications }}</a></p>
+</section>
+{%- endif %}

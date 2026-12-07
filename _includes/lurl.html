@@ -1,0 +1,14 @@
+{%- comment -%} An address on this site in the language of the page: on German pages "/research/#habilitation" becomes the address of the German twin, "/de/forschung/#habilitation". Files and external links stay as they are. Usage: include lurl.html u="/research/" {%- endcomment -%}
+{%- assign lu_u = include.u | append: "" -%}
+{%- assign lu_first = lu_u | slice: 0 -%}
+{%- if page.lang == "de" and lu_first == "/" -%}
+  {%- assign lu_parts = lu_u | split: "#" -%}
+  {%- assign lu_src = site.pages | where: "url", lu_parts[0] | first -%}
+  {%- if lu_src and lu_src.ref -%}
+    {%- assign lu_twin = site.pages | where: "ref", lu_src.ref | where: "lang", "de" | first -%}
+    {%- if lu_twin -%}
+      {%- capture lu_u %}{{ lu_twin.url }}{% if lu_parts[1] %}#{{ lu_parts[1] }}{% endif %}{% endcapture -%}
+    {%- endif -%}
+  {%- endif -%}
+{%- endif -%}
+{{- lu_u | relative_url -}}

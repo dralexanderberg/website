@@ -1,11 +1,15 @@
-{%- comment -%} One conference or workshop from conferences.yml (in_preparation or further). The poster comes first, so that it stands at the right of the entry. {%- endcomment -%}
+{%- comment -%} One conference or workshop from conferences.yml (in_preparation or further). The poster comes first, so that it stands at the right of the entry. On German pages title_de, place_de and with_de are used where they exist. {%- endcomment -%}
+{%- assign i18n = site.data.i18n[page.lang] | default: site.data.i18n.en -%}
 {%- assign o = include.conf -%}
+{%- capture o_title %}{% include l.html o=o k="title" %}{% endcapture -%}
+{%- capture o_place %}{% include l.html o=o k="place" %}{% endcapture -%}
+{%- capture o_with %}{% include l.html o=o k="with" %}{% endcapture -%}
 {%- if o.poster %}
 {%- assign poster_pdf = o.files | where: "label", "Poster" | first %}
 <figure class="conf-poster">
-  <a href="{{ poster_pdf.file | default: o.poster | relative_url }}"><img src="{{ o.poster | relative_url }}" width="480" height="{{ o.poster_height | default: 679 }}" loading="lazy" alt="Poster of “{{ o.title }}”"></a>
+  <a href="{{ poster_pdf.file | default: o.poster | relative_url }}"><img src="{{ o.poster | relative_url }}" width="480" height="{{ o.poster_height | default: 679 }}" loading="lazy" alt="{{ i18n.poster_of }} {% if page.lang == 'de' %}„{{ o_title }}“{% else %}“{{ o_title }}”{% endif %}"></a>
   {%- if o.poster_by or o.poster_note or o.poster_photo %}<figcaption>{% include poster-credit.html c=o %}</figcaption>{% endif %}
 </figure>
 {%- endif %}
-{% if o.url %}<a href="{{ o.url }}">{{ o.title }}</a>{% else %}{{ o.title }}{% endif %}{% if o.dates %}, {{ o.dates }}{% endif %}{% if o.place %}, {{ o.place }}{% endif %}{% if o.speakers %}; speakers: {{ o.speakers }}{% endif %}{% if o.with %} [with {{ o.with }}]{% endif %}
+{% if o.url %}<a href="{{ o.url }}">{{ o_title }}</a>{% else %}{{ o_title }}{% endif %}{% if o.dates %}, {% include ldate.html d=o.dates %}{% endif %}{% if o_place != "" %}, {{ o_place }}{% endif %}{% if o.speakers %}; {{ i18n.speakers }} {% include lnames.html s=o.speakers %}{% endif %}{% if o_with != "" %} [{{ i18n.with }} {{ o_with }}]{% endif %}
 {%- if o.talks %}{% include talk-list.html talks=o.talks %}{% endif %}

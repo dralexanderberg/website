@@ -6,3 +6,7 @@ sitemap: false
 ---
 <h1>Page not found</h1>
 <p>This page does not exist (any more). Please go to the <a href="{{ '/' | relative_url }}">home page</a>.</p>
+{%- assign de_home = site.pages | where: "ref", "home" | where: "lang", "de" | first %}
+{%- if de_home %}
+<p lang="de">Diese Seite gibt es nicht (mehr). Bitte gehen Sie zur <a href="{{ de_home.url | relative_url }}">Startseite</a>.</p>
+{%- endif %}

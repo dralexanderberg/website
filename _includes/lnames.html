@@ -1,0 +1,6 @@
+{%- comment -%} A list of names with places ("Alexander Berg (Zurich), Denys Kaidalov (Prague)") in the language of the page: on German pages "Alexander Berg (Zürich), Denys Kaidalov (Prag)". Usage: include lnames.html s=c.organizers {%- endcomment -%}
+{%- assign ln = include.s | append: "" -%}
+{%- if page.lang == "de" -%}
+  {%- assign ln = ln | replace: "Charles University Prague", "Karls-Universität Prag" | replace: "(Prague)", "(Prag)" | replace: "& Prague)", "& Prag)" | replace: "(Vienna)", "(Wien)" | replace: "(Warsaw)", "(Warschau)" | replace: "(Zurich)", "(Zürich)" | replace: " and ", " und " -%}
+{%- endif -%}
+{{- ln -}}

@@ -1,0 +1,4 @@
+{%- comment -%} A text field in the language of the page: on German pages the field ending in "_de" (e.g. note_de) if there is one, otherwise the English field. Usage: include l.html o=entry k="note" {%- endcomment -%}
+{%- capture l_key %}{{ include.k }}_{{ page.lang }}{% endcapture -%}
+{%- assign l_val = include.o[l_key] | default: include.o[include.k] -%}
+{{- l_val -}}

@@ -1,0 +1,3 @@
+{%- comment -%} The text with its first letter in upper case, the rest unchanged (unlike "capitalize", which would lower-case German nouns). Usage: include ucfirst.html s=text {%- endcomment -%}
+{%- assign uc_s = include.s | append: "" -%}
+{{- uc_s | slice: 0 | upcase -}}{{- uc_s | slice: 1, 2000 -}}

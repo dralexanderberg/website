@@ -1,31 +1,8 @@
 ---
 layout: default
 title: Contact
+ref: contact
+lang: en
 description: Contact Alexander Berg by e-mail; ORCID iD, PhilPeople and Google Scholar profiles. Imprint and privacy notice.
 ---
-<h1>Contact</h1>
-<p class="contact-mail"><a href="mailto:{{ site.email }}">{{ site.email }}</a></p>
-{%- if site.orcid %}
-<p class="contact-orcid"><a href="https://orcid.org/{{ site.orcid }}" rel="me">{% include orcid-icon.html %}https://orcid.org/{{ site.orcid }}</a></p>
-{%- endif %}
-{%- if site.philpeople %}
-<p class="contact-profile">PhilPeople: <a href="https://philpeople.org/profiles/{{ site.philpeople }}" rel="me">philpeople.org/profiles/{{ site.philpeople }}</a></p>
-{%- endif %}
-{%- if site.google_scholar %}
-<p class="contact-profile">Google Scholar: <a href="https://scholar.google.com/citations?user={{ site.google_scholar }}" rel="me">profile and citations</a></p>
-{%- endif %}
-
-<section aria-labelledby="imprint">
-  <h2 id="imprint">Imprint</h2>
-  <p>Responsible for the content of this website:<br>Alexander Berg<br>E-mail: <a href="mailto:{{ site.email }}">{{ site.email }}</a></p>
-  <p>This is a private, non-commercial academic website.</p>
-  <p>The handwriting in the page header and behind the mottos on the home page is a detail of Ludwig Wittgenstein’s notebook Ms 131, p. 154, in the Wren Library, Trinity College Cambridge, used with permission: The Master and Fellows of Trinity College Cambridge.</p>
-</section>
-
-<section aria-labelledby="privacy">
-  <h2 id="privacy">Privacy</h2>
-  <p>This website is hosted on GitHub Pages (GitHub, Inc., USA). When you visit it, GitHub processes technical data such as your IP address in order to deliver the pages and to keep the service secure; see the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub Privacy Statement</a>.</p>
-  <p>The website itself sets no cookies, uses no analytics or tracking, and loads no fonts, scripts or other content from third parties.</p>
-  <p>Video recordings are linked, not embedded: YouTube is only contacted if you follow such a link, and from then on YouTube’s privacy policy applies.</p>
-  <p>If you write to me by e-mail, I use your address and message only to correspond with you.</p>
-</section>
+{% include pages/contact.html %}

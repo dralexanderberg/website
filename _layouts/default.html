@@ -4,7 +4,8 @@
 {% include head.html %}
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
+{%- assign i18n = site.data.i18n[page.lang] | default: site.data.i18n.en %}
+<a class="skip" href="#main">{{ i18n.skip }}</a>
 {% include header.html %}
 <main id="main" class="wrap">
 {{ content }}

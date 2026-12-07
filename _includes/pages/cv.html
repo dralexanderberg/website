@@ -1,0 +1,81 @@
+{%- comment -%} Body of the CV page, for both languages (cv/ and de/lebenslauf/). Entries from cv.yml; German in the fields ending in "_de". {%- endcomment -%}
+{%- assign i18n = site.data.i18n[page.lang] | default: site.data.i18n.en -%}
+{%- assign cv = site.data.cv %}
+{%- assign month_index = site.time | date: "%-m" | minus: 1 %}
+<div class="cv">
+<h1>{{ i18n.cv_h }}</h1>
+<p class="print-only cv-print-meta">{{ site.url | remove: "https://" }} · ORCID {{ site.orcid }} · {{ i18n.cv_as_of }} {{ i18n.months_full[month_index] }} {{ site.time | date: "%Y" }}</p>
+<nav class="toc" aria-label="{{ i18n.toc_label }}">
+  <a href="#positions">{{ i18n.cv_toc.positions }}</a> <a href="#education">{{ i18n.cv_toc.education }}</a> <a href="#stays">{{ i18n.cv_toc.stays }}</a> <a href="#teaching">{{ i18n.cv_toc.teaching }}</a> <a href="#grants">{{ i18n.cv_toc.grants }}</a> <a href="#service">{{ i18n.cv_toc.service }}</a> <a href="#memberships">{{ i18n.cv_toc.memberships }}</a> <a href="#outreach">{{ i18n.cv_toc.outreach }}</a> <a href="#publications">{{ i18n.cv_toc.publications }}</a> <a href="#languages">{{ i18n.cv_toc.languages }}</a>
+</nav>
+<p class="bib-download">{{ i18n.cv_print_note }}</p>
+
+<section aria-labelledby="positions">
+  <h2 id="positions">{{ i18n.cv_h_positions }}</h2>
+  {% include cv-list.html items=cv.positions %}
+</section>
+
+<section aria-labelledby="education">
+  <h2 id="education">{{ i18n.cv_h_education }}</h2>
+  {% include cv-list.html items=cv.education %}
+</section>
+
+<section aria-labelledby="stays">
+  <h2 id="stays">{{ i18n.cv_h_stays }}</h2>
+  {% include cv-list.html items=cv.research_stays %}
+</section>
+
+<section aria-labelledby="teaching">
+  <h2 id="teaching">{{ i18n.cv_h_teaching }}</h2>
+  {% include cv-list.html items=cv.teaching %}
+</section>
+
+<section aria-labelledby="grants">
+  <h2 id="grants">{{ i18n.cv_h_grants }}</h2>
+  {%- capture grants_note %}{% include l.html o=cv k="grants_note" %}{% endcapture %}
+  {%- if grants_note != "" %}
+  <p class="cv-section-note">{{ grants_note | markdownify | remove: "<p>" | remove: "</p>" | strip }}</p>
+  {%- endif %}
+  {% include cv-list.html items=cv.grants %}
+</section>
+
+<section aria-labelledby="service">
+  <h2 id="service">{{ i18n.cv_h_service }}</h2>
+  {% include cv-list.html items=cv.service %}
+</section>
+
+<section aria-labelledby="memberships">
+  <h2 id="memberships">{{ i18n.cv_h_memberships }}</h2>
+  <ul class="biblio cv-memberships">
+  {%- for m in site.data.memberships %}<li>{{ m }}</li>{% endfor %}
+  </ul>
+</section>
+
+<section aria-labelledby="outreach">
+  <h2 id="outreach">{{ i18n.cv_h_outreach }}</h2>
+  {% include cv-list.html items=cv.outreach %}
+</section>
+
+{%- comment %} counted from publications.yml and talks.yml, so the numbers stay current {% endcomment %}
+{%- assign pubs = site.data.publications | where_exp: "p", "p.status != 'planned'" | where_exp: "p", "p.status != 'submitted'" %}
+{%- assign n_mono = pubs | where: "type", "monograph" | size %}
+{%- assign n_edited = pubs | where: "type", "edited" | size %}
+{%- assign n_edited_f = pubs | where: "type", "edited" | where: "status", "forthcoming" | size %}
+{%- assign n_articles = pubs | where: "type", "article" | size %}
+{%- assign n_articles_f = pubs | where: "type", "article" | where: "status", "forthcoming" | size %}
+{%- assign n_transl = pubs | where: "type", "translation" | size %}
+{%- assign first_talk = site.data.talks | last %}
+{%- capture pubs_url %}{% include lurl.html u='/publications/' %}{% endcapture %}
+{%- capture talks_url %}{% include lurl.html u='/talks/' %}{% endcapture %}
+<section aria-labelledby="publications">
+  <h2 id="publications">{{ i18n.cv_h_publications }}</h2>
+  <p>{{ n_mono }} {{ i18n.cv_monographs }}, {{ n_edited }} {{ i18n.cv_edited }}{% if n_edited_f > 0 %} ({{ n_edited_f }} {{ i18n.cv_forthcoming }}){% endif %}, {{ n_articles }} {{ i18n.cv_articles }}{% if n_articles_f > 0 %} ({{ n_articles_f }} {{ i18n.cv_forthcoming }}){% endif %} {{ i18n.cv_and }} {{ n_transl }} {{ i18n.cv_translations }}: <a href="{{ pubs_url }}">{{ i18n.cv_complete_list }}</a><span class="print-only"> {{ i18n.cv_at }} {{ site.url | remove: "https://" }}{{ pubs_url }}</span>{{ i18n.cv_also_bibtex }}</p>
+  <p>{{ site.data.talks.size }} {{ i18n.cv_talks_since }} {{ first_talk.year }}: <a href="{{ talks_url }}">{{ i18n.cv_talks_list }}</a><span class="print-only"> {{ i18n.cv_at }} {{ site.url | remove: "https://" }}{{ talks_url }}</span>.</p>
+</section>
+
+<section aria-labelledby="languages">
+  <h2 id="languages">{{ i18n.cv_h_languages }}</h2>
+  {%- assign lg = cv.languages %}
+  <p>{% if lg.native %}{{ i18n.cv_native }} {% include l.html o=lg k="native" %}.<br>{% endif %}{{ i18n.cv_fluent }} {% include l.html o=lg k="fluent" %}.<br>{{ i18n.cv_basic }} {% include l.html o=lg k="basic" %}.</p>
+</section>
+</div>

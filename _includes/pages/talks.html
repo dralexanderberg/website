@@ -1,0 +1,18 @@
+{%- comment -%} Body of the Talks page, for both languages (talks/ and de/vortraege/). Titles and venues stay in the language in which they were given. {%- endcomment -%}
+{%- assign i18n = site.data.i18n[page.lang] | default: site.data.i18n.en -%}
+{%- assign nav_conf = i18n.nav | where: "ref", "conferences" | first %}
+<h1>{{ i18n.talks_h }}</h1>
+<p class="lead">{{ i18n.talks_lead_1 }} <a href="{% include lurl.html u='/conferences/' %}">{{ nav_conf.label }}</a>{{ i18n.talks_lead_2 }}</p>
+
+{%- assign years = site.data.talks | group_by: "year" %}
+{%- for y in years %}
+<section aria-labelledby="y{{ y.name }}">
+  <h2 id="y{{ y.name }}" class="year">{{ y.name }}</h2>
+  <ul class="biblio">
+  {%- for tk in y.items %}
+    {%- capture tk_note %}{% include l.html o=tk k="note" %}{% endcapture %}
+    <li><span class="talk-title">{% if tk.url %}<a href="{% include lurl.html u=tk.url %}">{{ tk.title }}</a>{% else %}{{ tk.title }}{% endif %}</span> <span class="talk-venue">[{{ tk.venue }}]</span>{% if tk.video %} – <a href="{{ tk.video }}">{{ i18n.video }}</a>{% endif %}{% if tk_note != "" %}<span class="talk-note">{{ tk_note | markdownify | remove: "<p>" | remove: "</p>" | strip }}</span>{% endif %}</li>
+  {%- endfor %}
+  </ul>
+</section>
+{%- endfor %}
